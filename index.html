@@ -211,6 +211,153 @@
     #btn-drawing-mode{border-color:#457b9d;color:#8ecae6;}
     #btn-drawing-mode:hover{background:rgba(69,123,157,0.15);border-color:#8ecae6;color:#fff;}
     #drawing-mode-label{font-family:'Courier New',monospace;font-size:9px;color:#8ecae6;letter-spacing:1px;align-self:center;white-space:nowrap;}
+    /* ── MODO SEÑAS ────────────────────────────────────────────────
+       Tercer modo, junto a niño y profesional. La pantalla es la cámara tal
+       cual —sin velo ni tinte— y encima sólo el esqueleto de la mano. Todo lo
+       de dibujar se oculta: en este modo no se dibuja. */
+    /* object-fit:contain («letterbox»): la imagen entera, sin deformar ni recortar,
+       centrada y con barras negras donde sobra pantalla. Los puntos de la mano se
+       pasan a la pantalla con la misma cuenta (PINCHDRAW_SENAS.encajar/aPantalla),
+       así el esqueleto cae sobre la mano. */
+    #senas-video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center;
+      transform:scaleX(-1);z-index:-1;pointer-events:none;display:none;background:#000;}
+    body[data-senas="si"] #senas-video{display:block;}
+    body[data-senas="si"]{background:#000 !important;}
+    body[data-senas="si"] #buttons,body[data-senas="si"] #hint,body[data-senas="si"] #lanzadores,
+    body[data-senas="si"] #correction-panel,body[data-senas="si"] #camara-zona,
+    body[data-senas="si"] #smiles-panel,body[data-senas="si"] #estado-pro,
+    body[data-senas="si"] #marco-modo,body[data-senas="si"] #reactivos-panel,
+    body[data-senas="si"] #live-detection,body[data-senas="si"] #ayuda-dibujo,
+    body[data-senas="si"] #bg-video{display:none !important;}
+    body[data-senas="si"] #btn-modo{border-color:#06d6a0;color:#06d6a0;background:rgba(0,0,0,0.75);}
+    #senas-hud{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:21;
+      width:min(760px,calc(100vw - 24px));box-sizing:border-box;display:flex;gap:16px;align-items:center;
+      background:rgba(8,11,17,0.9);border:1px solid #2a3a55;border-radius:14px;padding:12px 16px;
+      font-family:'Courier New',monospace;color:#e6ebf2;box-shadow:0 0 40px rgba(0,0,0,0.6);}
+    #senas-hud[hidden]{display:none;}
+    #senas-letra{flex:0 0 auto;min-width:64px;text-align:center;font-size:72px;line-height:1;font-weight:bold;color:#fff;}
+    #senas-letra.dudosa{color:#9aa7b8;}
+    #senas-info{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:start;}
+    #senas-info>*{grid-column:1;}
+    #senas-estado{font-size:14px;line-height:1.4;color:#e6ebf2;margin-bottom:6px;}
+    #senas-barra{height:8px;border-radius:99px;background:#1c2738;overflow:hidden;margin-bottom:8px;}
+    #senas-progreso{display:block;height:100%;width:0;background:#4a9eff;}
+    #senas-escrito{font-size:22px;letter-spacing:4px;min-height:28px;color:#fff;word-break:break-all;}
+    #senas-formula{font-size:16px;color:#7ee4d2;min-height:20px;}
+    #senas-nota{font-size:14px;line-height:1.4;color:#ffd166;margin-top:4px;}
+    #senas-nota:empty{display:none;}
+    #senas-aviso{font-size:14px;line-height:1.4;color:#7ee4d2;margin-top:4px;}
+    #senas-aviso:empty{display:none;}
+    /* Diagnóstico: una línea técnica por cuadro, sólo si se pide. */
+    #senas-diag{font-size:13px;line-height:1.4;color:#a9b8cc;margin-top:4px;word-break:break-word;}
+    #senas-diag[hidden],#senas-info[hidden],#senas-taller[hidden]{display:none;}
+    #senas-acciones{grid-column:2;grid-row:1 / span 8;display:flex;flex-direction:column;gap:6px;}
+    .senas-btn{font-family:'Courier New',monospace;font-size:14px;padding:6px 10px;border-radius:6px;cursor:pointer;
+      background:#0d1219;border:1px solid #2a3a55;color:#c9d6e6;}
+    .senas-btn:hover{border-color:#4a9eff;color:#fff;}
+    .senas-btn[aria-pressed="true"]{border-color:#06d6a0;color:#7ee4d2;}
+    .senas-btn:disabled{opacity:.45;cursor:not-allowed;border-color:#2a3a55;color:#c9d6e6;}
+    @media (pointer: coarse){ .senas-btn{min-height:44px;} }
+    /* Enseñar letras: la misma receta que el Laboratorio, sin salir de la app. */
+    #senas-taller{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 64px);overflow-y:auto;}
+    .senas-fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+    .senas-etiqueta{font-size:14px;color:#e6ebf2;}
+    #senas-t-letra{font-family:'Courier New',monospace;font-size:14px;padding:5px 8px;border-radius:6px;
+      background:#0d1219;border:1px solid #2a3a55;color:#e6ebf2;}
+    #senas-t-estado{font-size:14px;line-height:1.4;color:#e6ebf2;}
+    #senas-t-barra{height:8px;border-radius:99px;background:#1c2738;overflow:hidden;}
+    #senas-t-progreso{display:block;height:100%;width:0;background:#e76f51;}
+    #senas-t-resumen{display:flex;flex-wrap:wrap;gap:6px;}
+    .senas-chip{font-size:14px;padding:2px 9px;border-radius:99px;border:1px solid #2a3a55;color:#c9d6e6;background:#0d1219;}
+    .senas-chip.lista{border-color:#06d6a0;color:#7ee4d2;}
+    .senas-chip.falta{border-color:#ffd166;color:#ffd166;}
+    #senas-t-falta{font-size:14px;line-height:1.4;color:#ffd166;}
+    #senas-t-falta:empty{display:none;}
+    #senas-t-fuente{font-size:14px;color:#a9b8cc;}
+    #senas-t-medida{font-size:14px;line-height:1.4;color:#e6ebf2;}
+    #senas-t-medida p{margin:0 0 4px;}
+    #senas-t-medida:empty{display:none;}
+    .senas-alarma{color:#ffd166;font-weight:bold;}
+    .senas-tabla{border-collapse:collapse;margin-top:6px;font-size:14px;color:#e6ebf2;}
+    .senas-tabla caption{caption-side:top;text-align:left;font-size:14px;color:#a9b8cc;padding-bottom:4px;}
+    .senas-tabla th,.senas-tabla td{border:1px solid #2a3a55;padding:3px 8px;text-align:center;min-width:34px;}
+    .senas-celda-bien{color:#7ee4d2;}
+    .senas-celda-alarma{color:#ffd166;font-weight:bold;}
+    body[data-senas-vista="ensenar"] #senas-mesa{display:none !important;}
+    /* Reacción: lo que dice el motor de Explosive Lab al juntar dos bolitas. */
+    /* Tarjeta aparte, no dentro del panel: dentro lo hacía crecer, la mesa
+       subía y una bolita ya colocada quedaba escondida detrás del panel. */
+    #senas-reaccion{position:fixed;top:72px;left:12px;z-index:23;width:min(380px,calc(100vw - 24px));
+      max-height:calc(100vh - 96px);overflow-y:auto;box-sizing:border-box;padding:10px;border:1px solid #2a3a55;
+      border-radius:10px;background:#0d1219;box-shadow:0 0 30px rgba(0,0,0,.6);
+      font-family:'Courier New',monospace;font-size:14px;line-height:1.4;color:#e6ebf2;}
+    body[data-senas-lateral="si"] #senas-reaccion{top:auto;bottom:12px;width:var(--senas-barra,260px);max-height:calc(100vh - 340px);}
+    body:not([data-senas="si"]) #senas-reaccion{display:none;}
+    /* Carbonito, la mascota de Explosive Lab: arriba a la derecha, sin tapar nada que se pulse. */
+    #senas-mascota{position:fixed;top:72px;right:12px;width:150px;height:150px;z-index:20;pointer-events:none;}
+    #senas-mascota[hidden],body:not([data-senas="si"]) #senas-mascota{display:none;}
+    body[data-senas-lateral="si"] #senas-mascota{top:auto;right:auto;left:12px;bottom:12px;}
+    #senas-mascota svg{position:absolute;inset:0;width:100%;height:100%;}
+    #senas-mascota svg{animation:senas-flota 2.4s ease-in-out infinite;}
+    @keyframes senas-flota{50%{transform:translateY(-6px);}}
+    @media (prefers-reduced-motion: reduce){ #senas-mascota svg{animation:none;} }
+    @media (max-height: 520px), (max-width: 700px){ #senas-mascota{width:96px;height:96px;top:60px;} }
+    #senas-reaccion[hidden]{display:none;}
+    .senas-r-cabeza{display:flex;gap:10px;align-items:center;}
+    .senas-r-cabeza img{flex:0 0 auto;width:112px;height:77px;object-fit:contain;background:#0a101f;border-radius:8px;}
+    .senas-r-formula{font-size:20px;font-weight:bold;color:#7ee4d2;}
+    .senas-r-nombre{font-size:16px;color:#e6ebf2;}
+    .senas-r-txt{margin:6px 0 0;font-size:14px;color:#c9d6e6;}
+    .senas-r-no{margin:0;font-size:15px;font-weight:bold;color:#ffd166;}
+    .senas-r-fuente{margin:6px 0 0;font-size:14px;color:#a9b8cc;}
+    /* Pantalla más ancha que el vídeo: las barras negras de los lados son sitio
+       libre. El panel va a la derecha y la mesa a la izquierda, sin tapar la
+       imagen. Lo decide senasColocarPaneles() (barra de 220 px o más). */
+    body[data-senas-lateral="si"] #senas-hud{left:auto;right:12px;top:72px;bottom:auto;max-height:calc(100vh - 84px);transform:none;
+      width:var(--senas-barra,260px);flex-direction:column;align-items:stretch;overflow-y:auto;}
+    body[data-senas-lateral="si"] #senas-info{grid-template-columns:1fr;align-content:start;flex:0 0 auto;}
+    body[data-senas-lateral="si"] #senas-acciones{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;margin-top:8px;}
+    body[data-senas-lateral="si"] #senas-taller{max-height:none;overflow:visible;}
+    body[data-senas-lateral="si"] #senas-mesa{left:12px;top:72px;bottom:auto !important;transform:none;
+      width:var(--senas-barra,260px);max-width:none;justify-content:flex-start;align-content:flex-start;}
+    /* Bolitas: misma receta que las fichas de Explosive Lab (brillo blanco
+       arriba a la izquierda que se funde en el color CPK del elemento). */
+    #senas-mesa{position:fixed;left:50%;transform:translateX(-50%);bottom:180px;z-index:22;display:none;
+      gap:14px;align-items:flex-start;justify-content:center;flex-wrap:wrap;max-width:calc(100vw - 24px);pointer-events:none;}
+    body[data-senas="si"] #senas-mesa{display:flex;}
+    .bolita{display:flex;flex-direction:column;align-items:center;gap:5px;
+      transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .35s ease;}
+    .bolita i{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;
+      background:radial-gradient(circle at 35% 32%,#fff 0,#fff 8%,var(--c,#b8c4d6) 30%,var(--c,#b8c4d6) 100%);
+      border:2px solid rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(0,0,0,.5);
+      font:700 28px system-ui,'Segoe UI',Roboto,sans-serif;font-style:normal;color:#0a1020;}
+    .bolita span{font:13px system-ui,'Segoe UI',Roboto,sans-serif;color:#fff;background:rgba(8,11,17,.8);padding:1px 7px;border-radius:6px;}
+    .bolita.pendiente i{background:rgba(8,11,17,.7);border:2px dashed #ffd166;color:#ffd166;box-shadow:none;}
+    /* Las bolitas se mueven: arrastrándolas (ratón o dedo), con las flechas o
+       con la pinza desde la cámara. --dx/--dy es cuánto se apartó cada una. */
+    .bolita{position:relative;pointer-events:auto;touch-action:none;cursor:grab;
+      transform:translate(var(--dx,0px),var(--dy,0px));}
+    .bolita.moviendo{transition:none !important;cursor:grabbing;z-index:3;}
+    .bolita.moviendo i{box-shadow:0 0 0 4px #ffd166,0 6px 18px rgba(0,0,0,.5);}
+    .bolita:focus{outline:none;}
+    .bolita:focus-visible{outline:3px solid #4a9eff;outline-offset:4px;border-radius:12px;}
+    @media (prefers-reduced-motion: reduce){ .bolita{transition:none;} }
+    @media (max-height: 520px), (max-width: 700px){
+      .bolita i{width:44px;height:44px;font-size:19px;}
+      .bolita span{font-size:11px;}
+      #senas-mesa{gap:8px;}
+    }
+    @media (max-height: 520px), (max-width: 700px){
+      #senas-hud{bottom:8px;padding:8px 10px;gap:10px;}
+      #senas-letra{font-size:44px;min-width:40px;}
+      #senas-estado{font-size:13px;margin-bottom:4px;}
+      #senas-escrito{font-size:18px;letter-spacing:3px;min-height:22px;}
+      #senas-formula{font-size:15px;}
+      .senas-btn{font-size:12px;padding:4px 8px;}
+      #senas-nota,#senas-aviso,#senas-t-estado,#senas-t-falta,#senas-t-fuente,#senas-t-medida,.senas-chip,.senas-tabla{font-size:13px;}
+      #senas-diag{font-size:12px;}
+      #senas-taller{gap:5px;max-height:calc(100vh - 24px);}
+    }
     /* Va suelto sobre el lienzo, sin píldora que lo respalde. */
     body[data-exterior="si"] #drawing-mode-label{color:#123a52;font-weight:bold;}
     #btn-borrar-punto{border-color:#e76f51;color:#f4a261;}
@@ -1181,7 +1328,7 @@
        "MODO NIÑO" y "MODO PROFESIONAL"— no descoloque nada. -->
   <div id="ui-izquierda">
     <button id="btn-modo" type="button"
-            title="Cambia entre la vista sencilla y la vista con todos los datos">MODO NIÑO</button>
+            title="Cambia entre modo niño, modo profesional y modo señas">MODO NIÑO</button>
     <!-- Interruptor aparte del modo, no un tercer valor de data-modo: uno
          decide CUÁNTA información se enseña y el otro CÓMO se ve. Un profesor
          al sol quiere pro + exterior; un niño al sol, niño + exterior. -->
@@ -1305,6 +1452,72 @@
     <button type="button" id="ayuda-suavizar">🎚 Ajustar corrección</button>
     <button type="button" id="ayuda-guia">📚 Ver cómo se dibuja</button>
     <button type="button" id="ayuda-cerrar">Cerrar</button>
+  </div>
+</div>
+<!-- Lectura de señas: la letra que lee la cámara, cuánto falta para escribirla y lo escrito.
+     Sólo se ve con el botón SEÑAS activo. Todo el texto se pone con textContent. -->
+<video id="senas-video" autoplay muted playsinline aria-hidden="true"></video>
+<!-- La mesa: una bolita por átomo de lo deletreado, como las fichas de Explosive Lab. -->
+<div id="senas-mesa" aria-label="Elementos deletreados"></div>
+<!-- Al juntar dos bolitas: el producto o el motivo, dichos por el motor de Explosive Lab. -->
+<div id="senas-reaccion" hidden aria-live="polite"></div>
+<!-- Carbonito, en 2D: la versión 3D se midió y le quitaba demasiado a la app (herramientas/medir_mascota.py). -->
+<div id="senas-mascota" hidden aria-hidden="true" data-estado="apagada">
+  <svg viewBox="0 0 100 100"><defs><radialGradient id="senas-cb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".22" stop-color="#b4b4b4"/><stop offset="1" stop-color="#555b63"/></radialGradient></defs>
+    <ellipse cx="50" cy="92" rx="24" ry="4" fill="#000" opacity=".35"/>
+    <circle cx="50" cy="52" r="34" fill="url(#senas-cb)"/>
+    <ellipse cx="38" cy="48" rx="5" ry="7" fill="#161a22"/><ellipse cx="62" cy="48" rx="5" ry="7" fill="#161a22"/>
+    <circle cx="40" cy="45.5" r="1.8" fill="#fff"/><circle cx="64" cy="45.5" r="1.8" fill="#fff"/>
+    <path d="M40 63 Q50 71 60 63" stroke="#161a22" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+<div id="senas-hud" hidden role="status" aria-live="polite">
+  <div id="senas-letra" aria-hidden="true">—</div>
+  <div id="senas-info">
+    <div id="senas-estado"></div>
+    <div id="senas-barra" aria-hidden="true"><i id="senas-progreso"></i></div>
+    <div id="senas-escrito"></div>
+    <div id="senas-formula"></div>
+    <div id="senas-nota"></div>
+    <div id="senas-aviso"></div>
+    <!-- Una línea por cuadro: con qué se compara y por qué sale «?». aria-live="off":
+         cambia 10 veces por segundo y no debe leerse en voz alta. -->
+    <div id="senas-diag" hidden aria-live="off"></div>
+    <div id="senas-acciones">
+      <button type="button" class="senas-btn" id="senas-borrar">⌫ Borrar letra</button>
+      <button type="button" class="senas-btn" id="senas-limpiar">Limpiar</button>
+      <button type="button" class="senas-btn" id="senas-ensenar">Enseñar letras…</button>
+      <button type="button" class="senas-btn" id="senas-mascota-btn" aria-pressed="true"
+              title="Enseña u oculta a Carbonito, la mascota de Explosive Lab">Carbonito</button>
+      <button type="button" class="senas-btn" id="senas-diag-btn" aria-pressed="false"
+              title="Muestra con qué letra se compara cada cuadro, a qué distancia y desde cuándo sale «?»">Diagnóstico</button>
+      <button type="button" class="senas-btn" id="senas-diag-grabar" hidden
+              title="Guarda 5 segundos de lo que ve la cámara (los 21 puntos de la mano) en un archivo .json">Grabar diagnóstico (5 s)</button>
+    </div>
+  </div>
+  <!-- Enseñar letras: grabar y medir aquí mismo, con la misma cámara y la misma luz con las que se va a leer. -->
+  <div id="senas-taller" hidden>
+    <div class="senas-fila">
+      <label class="senas-etiqueta" for="senas-t-letra">Letra</label>
+      <select id="senas-t-letra"></select>
+      <button type="button" class="senas-btn" id="senas-t-grabar">● Grabar toma</button>
+      <button type="button" class="senas-btn" id="senas-t-borrar">Borrar última toma</button>
+      <button type="button" class="senas-btn" id="senas-t-cerrar">Volver a leer</button>
+    </div>
+    <div id="senas-t-estado"></div>
+    <div id="senas-t-barra" aria-hidden="true"><i id="senas-t-progreso"></i></div>
+    <div id="senas-t-resumen" aria-label="Tomas grabadas por letra"></div>
+    <div id="senas-t-falta"></div>
+    <div class="senas-fila">
+      <button type="button" class="senas-btn" id="senas-t-medir">Medir</button>
+      <button type="button" class="senas-btn" id="senas-t-usar">Leer con mis tomas</button>
+      <button type="button" class="senas-btn" id="senas-base">Usar señas base</button>
+      <button type="button" class="senas-btn" id="senas-t-exportar">Exportar tomas</button>
+      <button type="button" class="senas-btn" id="senas-importar">Importar tomas…</button>
+      <input type="file" id="senas-archivo" accept=".json,application/json" hidden>
+    </div>
+    <div id="senas-t-fuente"></div>
+    <div id="senas-t-medida" aria-live="off"></div>
   </div>
 </div>
 <div id="buttons">
@@ -1577,10 +1790,15 @@
 <script src="normativa.js?v=642dda9591"></script>
 <script src="elementos_quimicos.js?v=ee39e256ab"></script>
 <script src="pinchdraw-trazos.js?v=d2af85020e"></script>
+<script src="pinchdraw-senas.js?v=75031cf97f"></script>
+<script src="explosive-motor-quimico.js?v=619af6f27c"></script>
+<script src="senas_base.js?v=be5ece5ba6"></script>
 
 <script>
 
-let handsData=[],videoElement=null,mpHands=null;
+// handsSeq cuenta los resultados de MediaPipe: draw() corre más rápido que la
+// cámara, y el modo señas sólo lee (y graba) cuando llega un cuadro nuevo.
+let handsData=[],handsInfo=[],handsSeq=0,videoElement=null,mpHands=null;
 // La rellena p.setup(): el <video> de p5 sólo se puede crear desde dentro del
 // sketch, así que el reparto del stream compartido entra por aquí.
 let repartirStreamP5=null;
@@ -1642,7 +1860,9 @@ const perf={
   badgeOnChange:true,    // no reescribir el badge si el texto no cambió: mismo
                          // resultado visible, una escritura al DOM menos por frame
   complejidad:1,         // lo baja la calidad adaptativa si los FPS siguen bajos
-  camara:{ancho:640,alto:480},
+  // Lo que se pide a la cámara sale del módulo de señas (una sola constante,
+  // la misma que usa docs/regrabar_senas.html). Es lo IDEAL: se usa lo que llegue.
+  camara:(typeof PINCHDRAW_SENAS!=='undefined')?{ancho:PINCHDRAW_SENAS.CAMARA.ancho,alto:PINCHDRAW_SENAS.CAMARA.alto}:{ancho:1280,alto:720},
   adaptativa:true,       // ?perf=1 permite desactivarla con la tecla 3
   box:null,
   t:{video:0,capas:0,mano:0,total:0},n:0,frames:0,tUlt:0,fps:0
@@ -1869,10 +2089,12 @@ function mostrarAvisoCamara(html){
  * si aparece otro, vuelven los dos fallos de arriba.
  */
 async function pedirCamara(deviceId){
-  const video={width:perf.camara.ancho, height:perf.camara.alto};
-  // `exact` a propósito: sin él el navegador puede ignorar la preferencia y
-  // devolver otra cámara, que es justo lo que se quiere evitar.
-  if(deviceId) video.deviceId={exact:deviceId};
+  // Tamaño IDEAL (no exacto) y dispositivo EXACTO: ver restriccionesCamara()
+  // en js/pinchdraw-senas.js. Sin `exact` en el dispositivo el navegador puede
+  // ignorar la preferencia y devolver otra cámara.
+  const video=(typeof PINCHDRAW_SENAS!=='undefined')
+    ? PINCHDRAW_SENAS.restriccionesCamara(deviceId)
+    : Object.assign({width:{ideal:perf.camara.ancho},height:{ideal:perf.camara.alto}},deviceId?{deviceId:{exact:deviceId}}:{});
   camPeticiones++;
   /*
    * Con plazo, por el mismo motivo que las peticiones a PubChem: un `await`
@@ -2093,6 +2315,783 @@ function toggleDrawingMode(){
 drawingModeButton.addEventListener('click',toggleDrawingMode);
 updateDrawingModeUI();
 
+// ══════════════════════════════════════════════════════
+//  LECTURA DE SEÑAS (letras de deletreo con una mano)
+//
+//  La lógica vive en js/pinchdraw-senas.js (probada en test/senas.js). Aquí
+//  sólo está el enchufe con la interfaz.
+//
+//  MediaPipe no trae letras de ninguna lengua de señas: la app lee comparando
+//  con EJEMPLOS grabados por una persona. Pueden ser las señas base (de una
+//  sola persona, grabadas en el Laboratorio) o TUS tomas, grabadas aquí mismo
+//  con «Enseñar letras»: misma app, misma cámara y misma luz con las que luego
+//  se lee. Lo que se lee es sólo lo que se grabó: con otra mano puede fallar.
+// ══════════════════════════════════════════════════════
+const SENAS_CLAVE='pinchdraw_senas_ejemplos_v1';        // tus tomas (grabadas aquí o importadas)
+const SENAS_CLAVE_FUENTE='pinchdraw_senas_fuente_v1';   // con qué se lee: 'base' o 'propias'
+const SENAS_MAX_BYTES=30*1024*1024;
+const SENAS_DIAG_MS=5000;
+const SENAS_LETRAS_PRIMERO=['A','C','H','N','O'];     // las que piden las fórmulas de ahora
+let senasModo=false,senasLector=null,senasConfirmador=null,senasInfoMuestras=null,senasTexto='',senasUltimo='';
+let senasTomas=[];            // tus tomas: [{letra, toma, mano, v}]
+let senasVista='leer';        // 'leer' o 'ensenar'
+let senasGrabadora=null;
+let senasDiag=false,senasDiagGrab=null,senasDiagUlt=0,senasSeqVisto=-1,senasAvisoT=0;
+const senasEl=id=>document.getElementById(id);
+
+function senasDisponible(){return typeof PINCHDRAW_SENAS!=='undefined';}
+const senasPc=x=>(x*100).toFixed(1).replace('.',',')+' %';
+const senasNum=x=>x==null?'—':x.toFixed(2).replace('.',',');
+
+// La base se valida igual que cualquier archivo: que venga con la app no la
+// exime de comprobar su forma.
+function senasBaseValida(){
+  if(!senasDisponible()||!window.PINCHDRAW_SENAS_BASE)return null;
+  const v=PINCHDRAW_SENAS.validarEjemplos(window.PINCHDRAW_SENAS_BASE);
+  return v.ok?v:null;
+}
+// fuente: 'base' (senas_base.js) o 'propias' (tus tomas). Con tus tomas sólo
+// se leen las letras que ya tienen las 3 tomas: una letra a medias no se lee.
+let senasFuente='';
+function senasUsar(fuente){
+  if(!senasDisponible())return false;
+  if(fuente==='propias'&&!PINCHDRAW_SENAS.resumenTomas(senasTomas).puedeLeer)fuente='base';
+  let muestras=null;
+  if(fuente==='propias')muestras=PINCHDRAW_SENAS.soloCompletas(senasTomas);
+  else{const b=senasBaseValida();if(b)muestras=b.muestras;}
+  if(!muestras){senasLector=null;senasFuente='';senasPintarTaller();return false;}
+  senasLector=PINCHDRAW_SENAS.crearLector(muestras);
+  senasConfirmador=PINCHDRAW_SENAS.crearConfirmador();
+  senasInfoMuestras={cuadros:muestras.length,letras:[...new Set(muestras.map(m=>m.letra))].sort(),tomas:new Set(muestras.map(m=>m.toma)).size};
+  senasFuente=fuente;
+  try{localStorage.setItem(SENAS_CLAVE_FUENTE,fuente);}catch(e){}
+  senasUltimo='';
+  senasPintarTaller();
+  return true;
+}
+function senasGuardarTomas(){
+  try{localStorage.setItem(SENAS_CLAVE,JSON.stringify({version:1,muestras:senasTomas}));return true;}
+  catch(e){return false;}
+}
+function senasCargarGuardados(){
+  if(!senasDisponible())return;
+  senasGrabadora=PINCHDRAW_SENAS.crearGrabadora();
+  senasAgarre=PINCHDRAW_SENAS.crearAgarre();
+  senasLlenarSelector();
+  let pref=null;
+  try{
+    const t=localStorage.getItem(SENAS_CLAVE);
+    if(t){const v=PINCHDRAW_SENAS.validarEjemplos(JSON.parse(t));if(v.ok)senasTomas=v.muestras;}
+    pref=localStorage.getItem(SENAS_CLAVE_FUENTE);
+  }catch(e){/* sin almacenamiento o dato dañado: se sigue con la base */}
+  // Antes de existir la preferencia, tener ejemplos guardados era usarlos.
+  senasUsar(pref==='base'?'base':(senasTomas.length?'propias':'base'));
+}
+function senasBienvenida(){
+  if(!senasLector)return 'Sin ejemplos de señas. Pulsa «Enseñar letras» y graba tus letras aquí mismo.';
+  const l=senasInfoMuestras.letras.join(' ');
+  return senasFuente==='base'
+    ? `Señas base: ${l}. Grabadas por una sola persona: si con tu mano falla, pulsa «Enseñar letras» y grábalas tú. Haz una seña y sostenla.`
+    : `Leyendo con tus tomas: ${l}. Haz una seña y sostenla.`;
+}
+
+function senasNombreElemento(sim){
+  const el=(window.PINCHDRAW_ELEMENTOS||[]).find(e=>e.simbolo===sim);
+  return el?el.nombre:null;
+}
+
+// La letra grande: lo que se lee, o la cuenta atrás mientras se graba.
+let senasLetraUlt='';
+function senasLetraGrande(txt,apagada){
+  const k=txt+'|'+(!!apagada);
+  if(k===senasLetraUlt)return;
+  senasLetraUlt=k;
+  const l=senasEl('senas-letra');
+  l.textContent=txt||'—';
+  l.classList.toggle('dudosa',!!apagada||!txt);
+}
+// Mensaje tras una acción (importar, exportar, diagnóstico). Va aparte del
+// estado porque el estado se reescribe en cada cuadro y lo borraría al momento.
+function senasAviso(txt){
+  const a=senasEl('senas-aviso');
+  a.textContent=txt;
+  clearTimeout(senasAvisoT);
+  if(txt)senasAvisoT=setTimeout(()=>{a.textContent='';},8000);
+}
+
+// Sólo toca el DOM cuando algo cambió: draw() corre a decenas de FPS.
+function senasPintar(estado,letra,dudosa,progreso){
+  const clave=[estado,letra,dudosa,Math.round(progreso*20),senasTexto].join('|');
+  if(clave===senasUltimo)return;
+  senasUltimo=clave;
+  senasLetraGrande(letra||'—',!!dudosa||!letra);
+  senasEl('senas-estado').textContent=estado;
+  senasEl('senas-progreso').style.width=Math.round(progreso*100)+'%';
+  senasEl('senas-escrito').textContent=senasTexto.split('').join(' ');
+  const f=senasEl('senas-formula'),n=senasEl('senas-nota');
+  f.textContent='';n.textContent='';
+  if(senasTexto){
+    const r=PINCHDRAW_SENAS.interpretaciones(senasTexto);
+    if(r.ok){
+      f.textContent='= '+r.principal.texto;
+      const nom=senasTexto.length===1?senasNombreElemento(r.principal.texto):null;
+      if(nom)f.textContent+=' · '+nom;
+      // Como mucho 3 alternativas y sólo con 4 letras o menos (alternativasVisibles).
+      const alt=PINCHDRAW_SENAS.alternativasVisibles(senasTexto);
+      if(alt.length)n.textContent='Sin mayúsculas en señas, también podría ser: '+alt.join(', ')+'.';
+    }else n.textContent=r.error;
+  }
+  senasPintarMesa();
+  // El panel cambia de alto con el texto: la mesa se recoloca encima cada vez.
+  senasColocarMesa();
+}
+
+// ── La mesa de bolitas ─────────────────────────────────────────────
+// Se reconstruye cuando cambia lo escrito. Las bolitas nuevas (o las que
+// cambian: N → Na al llegar la A) salen volando desde la mano hasta su sitio.
+let senasMesaPrev=[],senasManoPx=null;
+// Cuánto se apartó cada bolita de su sitio en la mesa (por posición). Se
+// conserva al redibujar si la bolita de esa posición no cambió.
+let senasPos=[],senasArrastre=null,senasAgarre=null,senasPinzaBase=null;
+const SENAS_PASO_TECLA=12;                 // px por pulsación de flecha (×4 con Mayús)
+const senasQuieto=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function senasTextoSobre(hex){
+  const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;
+  const L=c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);
+  // Elige el texto (casi negro o blanco) que da MÁS contraste sobre ese color.
+  const lum=0.2126*L(r)+0.7152*L(g)+0.0722*L(b);
+  return (lum+0.05)/(0.0054+0.05) >= 1.05/(lum+0.05) ? '#0a1020' : '#ffffff';
+}
+function senasColocarMesa(){
+  const hud=senasEl('senas-hud'),mesa=senasEl('senas-mesa');
+  if(hud.hidden)return;
+  // Con una bolita en la mano la mesa no se mueve: el panel cambia de alto
+  // al decir «Moviendo…» y la bolita se escapaba de los dedos (11 px, medido).
+  if(senasArrastre||(senasAgarre&&senasAgarre.agarrada!==null))return;
+  const antes=mesa.getBoundingClientRect().top;
+  if(document.body.dataset.senasLateral==='si')mesa.style.bottom='';
+  else mesa.style.bottom=Math.round(window.innerHeight-hud.getBoundingClientRect().top+14)+'px';
+  // Las bolitas que alguien colocó a mano se quedan donde están en la
+  // pantalla; las demás siguen a la mesa.
+  const delta=mesa.getBoundingClientRect().top-antes;
+  const techo=hud.getBoundingClientRect();
+  senasBolitas().forEach((el,i)=>{
+    const q=senasPos[i];
+    if(!q||!(q.dx||q.dy))return;
+    if(delta){q.dy-=delta;el.style.setProperty('--dy',q.dy+'px');}
+    // Pero nunca escondida detrás del panel: si lo pisa, sube hasta encima.
+    const r=el.getBoundingClientRect();
+    if(r.bottom>techo.top-4&&r.right>techo.left&&r.left<techo.right){q.dy-=r.bottom-(techo.top-4);el.style.setProperty('--dy',q.dy+'px');}
+  });
+}
+function senasPintarMesa(){
+  if(!senasDisponible())return;
+  const mesa=senasEl('senas-mesa');
+  const lista=PINCHDRAW_SENAS.bolitas(senasTexto);
+  const claves=lista.map(b=>b.simbolo+(b.pendiente?'?':''));
+  if(claves.join(',')===senasMesaPrev.join(','))return;
+  const nuevas=[];
+  // Lo que se estuviera moviendo deja de existir: se suelta.
+  senasArrastre=null;senasPinzaBase=null;if(senasAgarre)senasAgarre.reiniciar();
+  senasPos=lista.map((b,i)=>claves[i]===senasMesaPrev[i]&&senasPos[i]?senasPos[i]:{dx:0,dy:0});
+  mesa.textContent='';
+  lista.forEach((b,i)=>{
+    const el=document.createElement('div');
+    el.className='bolita'+(b.pendiente?' pendiente':'');
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.style.setProperty('--dx',senasPos[i].dx+'px');el.style.setProperty('--dy',senasPos[i].dy+'px');
+    const bola=document.createElement('i');
+    bola.textContent=b.simbolo;
+    if(!b.pendiente){bola.style.setProperty('--c',b.color);bola.style.color=senasTextoSobre(b.color);}
+    const nom=document.createElement('span');
+    nom.textContent=b.pendiente?'falta una letra':(b.nombre||senasNombreElemento(b.simbolo)||b.simbolo);
+    el.append(bola,nom);
+    el.setAttribute('aria-label',`${nom.textContent}, bolita ${i+1} de ${lista.length}. Muévela con las flechas; con Intro la juntas con la más cercana.`);
+    mesa.appendChild(el);
+    if(claves[i]!==senasMesaPrev[i])nuevas.push(el);
+  });
+  senasMesaPrev=claves;
+  senasColocarMesa();
+  const desde=senasManoPx||{x:window.innerWidth/2,y:window.innerHeight/2};
+  // Con «reducir movimiento», las bolitas aparecen en su sitio sin volar.
+  for(const el of nuevas)if(senasQuieto()){el.dataset.desdeX=Math.round(desde.x);el.dataset.desdeY=Math.round(desde.y);}
+  if(!senasQuieto())for(const el of nuevas){
+    const r=el.getBoundingClientRect();
+    // Para la prueba de navegador: de dónde salió cada bolita (píxeles de pantalla).
+    el.dataset.desdeX=Math.round(desde.x);el.dataset.desdeY=Math.round(desde.y);
+    el.style.transition='none';
+    el.style.transform=`translate(${Math.round(desde.x-(r.left+r.width/2))}px,${Math.round(desde.y-(r.top+r.height/2))}px) scale(.3)`;
+    el.style.opacity='0.2';
+    el.getBoundingClientRect();          // fija el punto de partida antes de animar
+    el.style.transition='';el.style.transform='';el.style.opacity='';
+  }
+}
+window.addEventListener('resize',()=>{if(senasModo)senasColocarMesa();});
+
+// ── Mover bolitas ──────────────────────────────────────────────────
+function senasBolitas(){return [...senasEl('senas-mesa').querySelectorAll('.bolita')];}
+// Pone la bolita i a (dx, dy) de su sitio, sin dejar que salga de la pantalla.
+function senasMoverBolita(i,dx,dy){
+  const el=senasBolitas()[i];
+  if(!el)return;
+  el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');
+  const r=el.getBoundingClientRect();
+  const cx=r.left<0?-r.left:(r.right>window.innerWidth?window.innerWidth-r.right:0);
+  const cy=r.top<0?-r.top:(r.bottom>window.innerHeight?window.innerHeight-r.bottom:0);
+  if(cx||cy){dx+=cx;dy+=cy;el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');}
+  senasPos[i]={dx,dy};
+}
+// Centro y radio de cada bolita en pantalla (el círculo, sin el nombre).
+function senasCirculos(){
+  return senasBolitas().map(el=>{const r=el.querySelector('i').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2};});
+}
+// Al soltar una bolita. La fase de reacciones decide si se junta con otra.
+function senasAlSoltar(i,como){if(typeof senasProbarUnion==='function')senasProbarUnion(i,como);}
+(function(){
+  const mesa=senasEl('senas-mesa');
+  mesa.addEventListener('pointerdown',e=>{
+    const el=e.target.closest('.bolita');
+    if(!el||(senasAgarre&&senasAgarre.agarrada!==null))return;
+    const i=senasBolitas().indexOf(el);
+    e.preventDefault();
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+    senasArrastre={i,id:e.pointerId,x0:e.clientX,y0:e.clientY,base:Object.assign({dx:0,dy:0},senasPos[i])};
+    el.classList.add('moviendo');
+    el.focus({preventScroll:true});
+  });
+  mesa.addEventListener('pointermove',e=>{
+    const a=senasArrastre;
+    if(!a||e.pointerId!==a.id)return;
+    senasMoverBolita(a.i,a.base.dx+e.clientX-a.x0,a.base.dy+e.clientY-a.y0);
+  });
+  const fin=e=>{
+    const a=senasArrastre;
+    if(!a||e.pointerId!==a.id)return;
+    senasArrastre=null;
+    const el=senasBolitas()[a.i];
+    if(el)el.classList.remove('moviendo');
+    senasColocarMesa();
+    if(e.type==='pointerup')senasAlSoltar(a.i,'puntero');
+  };
+  mesa.addEventListener('pointerup',fin);
+  mesa.addEventListener('pointercancel',fin);
+  mesa.addEventListener('keydown',e=>{
+    const el=e.target.closest('.bolita');
+    if(!el)return;
+    const i=senasBolitas().indexOf(el),paso=SENAS_PASO_TECLA*(e.shiftKey?4:1),pos=Object.assign({dx:0,dy:0},senasPos[i]);
+    const flechas={ArrowLeft:[-paso,0],ArrowRight:[paso,0],ArrowUp:[0,-paso],ArrowDown:[0,paso]};
+    // Con las flechas el paso es inmediato: con la transición de 0,6 s cada
+    // pulsación llegaba tarde y se acumulaban.
+    if(flechas[e.key]){e.preventDefault();el.classList.add('moviendo');senasMoverBolita(i,pos.dx+flechas[e.key][0],pos.dy+flechas[e.key][1]);}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();senasAlSoltar(i,'teclado');}
+  });
+  mesa.addEventListener('keyup',e=>{const el=e.target.closest('.bolita');if(el&&!senasArrastre)el.classList.remove('moviendo');});
+  mesa.addEventListener('focusout',e=>{const el=e.target.closest('.bolita');if(el&&!senasArrastre)el.classList.remove('moviendo');});
+})();
+// ── Reacciones: las decide el motor de Explosive Lab ───────────────
+// PinchDraw no escribe química: copia el motor y sus datos tal cual
+// (herramientas/sincronizar_explosive.py, test/explosive.js) y le pregunta.
+// datos.js se pide al primer uso y se evalúa APARTE: declara una constante
+// global ELEMENTOS, como este archivo, y como <script> daría error.
+const SENAS_EXPLOSIVE_DATOS='explosive-datos.js?v=b1bb4ca5e4';
+const SENAS_EXPLOSIVE_ESTRUCTURAS='estructura-';
+let senasMotorProm=null;
+function senasMotor(){
+  if(!senasMotorProm)senasMotorProm=fetch(SENAS_EXPLOSIVE_DATOS,{cache:'no-cache'})
+    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+    .then(src=>{
+      if(typeof MotorQuimico==='undefined')throw new Error('no cargó motor-quimico.js');
+      const d=new Function(src+'\n;return {ELEMENTOS,ENLACES,MENSAJES_ENLACE};')();
+      return MotorQuimico.crear(d.ELEMENTOS,d.ENLACES,d.MENSAJES_ENLACE);
+    })
+    .catch(e=>{senasMotorProm=null;throw e;});
+  return senasMotorProm;
+}
+// «H2O» → «H₂O»: sólo presentación, la fórmula la da el motor.
+const senasConSub=tx=>String(tx).replace(/([A-Za-z)\]])(\d+)/g,(m,a,d)=>a+d.replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[+c]));
+// Al soltar la bolita i: si cae encima de otra (o con Intro, la más cercana),
+// se pregunta al motor qué forman y si las bolitas de la mesa dan justo la
+// proporción. Las respuestas y los textos de química son del motor.
+async function senasProbarUnion(i,como){
+  const c=senasCirculos();
+  if(!c[i])return;
+  let j=-1,dm=Infinity;
+  c.forEach((q,k)=>{if(k===i)return;const d=Math.hypot(q.x-c[i].x,q.y-c[i].y);if(d<dm){dm=d;j=k;}});
+  if(j<0){if(como==='teclado')senasAviso('Hace falta otra bolita en la mesa para juntarlas.');return;}
+  if(como!=='teclado'&&dm>(c[i].r+c[j].r)*0.9)return;          // soltada lejos: sólo se movió
+  const lista=PINCHDRAW_SENAS.bolitas(senasTexto),a=lista[i],b=lista[j];
+  if(!a||!b)return;
+  // Soltada encima: se deja al lado de la otra, tocándola, para que se vean las dos.
+  if(como!=='teclado'){const q=Object.assign({dx:0,dy:0},senasPos[i]);senasMoverBolita(i,q.dx+c[j].x+c[j].r+c[i].r+6-c[i].x,q.dy+c[j].y-c[i].y);}
+  if(a.pendiente||b.pendiente){senasMostrarReaccion({error:'Esa bolita todavía no es un elemento: le falta una letra.'});return;}
+  let motor;
+  try{motor=await senasMotor();}
+  catch(e){senasMostrarReaccion({error:'No se pudo cargar el motor de Explosive Lab ('+e.message+').'});return;}
+  const r=motor.combinar(a.simbolo,b.simbolo);
+  if(!r.ok){senasMostrarReaccion({a:a.simbolo,b:b.simbolo,mensaje:r.mensaje});return;}
+  const cuenta=s=>lista.filter(x=>!x.pendiente&&x.simbolo===s).length;
+  const na=cuenta(a.simbolo),nb=a.simbolo===b.simbolo?0:cuenta(b.simbolo);
+  senasMostrarReaccion({a:a.simbolo,b:b.simbolo,enlace:r.enlace,mesa:motor.combinar(a.simbolo,b.simbolo,na,nb),na,nb});
+}
+function senasMostrarReaccion(x){
+  const caja=senasEl('senas-reaccion');
+  caja.textContent='';caja.hidden=false;
+  const p=(txt,clase)=>{const e=document.createElement('p');e.className=clase;e.textContent=txt;caja.appendChild(e);return e;};
+  if(x.error){p(x.error,'senas-r-no');}
+  else if(!x.enlace){p(`${x.a} + ${x.b}: no se unen.`,'senas-r-no');p(x.mensaje,'senas-r-txt');}
+  else{
+    const e=x.enlace,cab=document.createElement('div');cab.className='senas-r-cabeza';
+    if(e.svg){const img=document.createElement('img');img.src=SENAS_EXPLOSIVE_ESTRUCTURAS+e.svg;img.alt='Estructura de '+e.nombre;cab.appendChild(img);}
+    const tit=document.createElement('div');
+    const f=document.createElement('div');f.className='senas-r-formula';f.textContent=senasConSub(e.formula);
+    const n=document.createElement('div');n.className='senas-r-nombre';n.textContent=e.nombre;
+    tit.append(f,n);cab.appendChild(tit);caja.appendChild(cab);
+    p(senasConSub(e.ecuacion),'senas-r-txt');
+    if(e.porQue)p(e.porQue,'senas-r-txt');
+    if(e.modelo&&e.modelo.limitacion)p('Modelo: '+e.modelo.limitacion,'senas-r-txt');
+    const hay=x.b===x.a?`${x.na} ${x.a}`:`${x.na} ${x.a} y ${x.nb} ${x.b}`;
+    if(x.mesa&&x.mesa.ok)p(`Con las bolitas de la mesa (${hay}) sale justo: ${x.mesa.factor>1?x.mesa.factor+' × ':''}${senasConSub(e.formula)}.`,'senas-r-txt');
+    else if(x.mesa)p(`Con las bolitas de la mesa (${hay}): ${x.mesa.mensaje}`,'senas-r-txt');
+  }
+  p('Química: motor de Explosive Lab.','senas-r-fuente');
+  const cerrar=document.createElement('button');cerrar.type='button';cerrar.className='senas-btn';cerrar.textContent='Cerrar';
+  cerrar.addEventListener('click',()=>{caja.hidden=true;caja.textContent='';});
+  caja.appendChild(cerrar);
+}
+
+// ── Carbonito ─────────────────────────────────────────────────────
+// La mascota de Explosive Lab, en 2D: un SVG con una animación CSS (quieta
+// con «reducir movimiento»). Hubo una versión 3D (three.js + el modelo de
+// Explosive Lab, commit 4255b37) y se midió con herramientas/medir_mascota.py
+// con un criterio fijado antes (≤ 10 % menos FPS): con WebGL por software
+// bajaba los FPS un 81 % y los cuadros que llegan al reconocimiento de 57 a
+// 10 por segundo. No cumplió, así que se usa ésta.
+const SENAS_CLAVE_MASCOTA='pinchdraw_senas_mascota_v1';
+let senasMascotaQuiere=(()=>{try{return localStorage.getItem(SENAS_CLAVE_MASCOTA)!=='no';}catch(e){return true;}})();
+function senasMascotaAplicar(){
+  const m=senasEl('senas-mascota'),on=senasModo&&senasMascotaQuiere;
+  senasEl('senas-mascota-btn').setAttribute('aria-pressed',senasMascotaQuiere?'true':'false');
+  m.hidden=!on;
+  m.dataset.estado=on?'2d':'apagada';
+}
+senasEl('senas-mascota-btn').addEventListener('click',()=>{
+  senasMascotaQuiere=!senasMascotaQuiere;
+  try{localStorage.setItem(SENAS_CLAVE_MASCOTA,senasMascotaQuiere?'si':'no');}catch(e){}
+  senasMascotaAplicar();
+});
+
+// La pinza (pulgar + índice) desde la cámara, con la misma transformación
+// vídeo→pantalla que el esqueleto (senasAPantalla).
+let senasPinzaPx=null;
+function senasEventoPinza(ev){
+  if(!ev)return;
+  const el=senasBolitas()[ev.indice];
+  if(ev.tipo==='agarra'){senasPinzaBase=Object.assign({dx:0,dy:0},senasPos[ev.indice]);if(el)el.classList.add('moviendo');}
+  else if(ev.tipo==='mueve'&&senasPinzaBase)senasMoverBolita(ev.indice,senasPinzaBase.dx+ev.dx,senasPinzaBase.dy+ev.dy);
+  else if(ev.tipo==='suelta'){if(el)el.classList.remove('moviendo');senasPinzaBase=null;senasColocarMesa();senasAlSoltar(ev.indice,'pinza');}
+}
+function senasPinza(lm,v){
+  if(!senasAgarre||senasArrastre)return;
+  senasPinzaPx=senasAPantalla({x:(lm[4].x+lm[8].x)/2,y:(lm[4].y+lm[8].y)/2});
+  senasEventoPinza(senasAgarre.alimentar(PINCHDRAW_SENAS.aperturaPulgarIndice(v),senasPinzaPx,senasCirculos()));
+}
+// El panel también cambia de alto sin que cambie lo escrito (la línea de
+// diagnóstico, un aviso): sin esto la bolita quedaba montada sobre el panel.
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(senasModo)senasColocarMesa();}).observe(senasEl('senas-hud'));
+
+// ── De la imagen de la cámara a la pantalla ────────────────────────
+// #senas-video usa object-fit: contain. Los puntos se pasan con la MISMA cuenta
+// (escala = mín(anchoPantalla/anchoVídeo, altoPantalla/altoVídeo), centrado y
+// espejado): la usan el esqueleto de p5, el origen de las bolitas y la pinza.
+function senasTamVideo(){
+  const v=senasEl('senas-video');
+  const w=(v&&v.videoWidth)||(videoElement&&videoElement.videoWidth)||0;
+  const h=(v&&v.videoHeight)||(videoElement&&videoElement.videoHeight)||0;
+  return {w,h};
+}
+function senasTransformacion(ancho,alto){
+  if(!senasDisponible())return null;
+  const t=senasTamVideo();
+  return PINCHDRAW_SENAS.encajar(t.w,t.h,ancho,alto);
+}
+// Si la pantalla es más ancha que el vídeo, cada barra negra lateral mide dx.
+// Con 220 px o más caben el panel (derecha) y la mesa (izquierda) sin tapar la
+// imagen; si no, el panel va abajo como siempre.
+const SENAS_MIN_BARRA=220;
+let senasBarraUlt=-1;
+function senasColocarPaneles(){
+  const t=senasModo?senasTransformacion(window.innerWidth,window.innerHeight):null;
+  const barra=t?Math.floor(t.dx):0;
+  if(barra===senasBarraUlt)return;
+  senasBarraUlt=barra;
+  const lateral=barra>=SENAS_MIN_BARRA;
+  document.body.dataset.senasLateral=lateral?'si':'no';
+  document.documentElement.style.setProperty('--senas-barra',Math.max(0,barra-24)+'px');
+  senasColocarMesa();
+}
+window.addEventListener('resize',()=>{senasBarraUlt=-1;senasColocarPaneles();});
+senasEl('senas-video').addEventListener('resize',()=>{senasBarraUlt=-1;senasColocarPaneles();});
+senasEl('senas-video').addEventListener('loadedmetadata',()=>{senasBarraUlt=-1;senasColocarPaneles();});
+function senasAPantalla(p){
+  const t=senasTransformacion(window.innerWidth,window.innerHeight);
+  return t?PINCHDRAW_SENAS.aPantalla(p,t):{x:(1-p.x)*window.innerWidth,y:p.y*window.innerHeight};
+}
+
+// ── Diagnóstico ────────────────────────────────────────────────────
+// Por cuadro: letra más cercana, su distancia, el umbral del «?», la etiqueta
+// de mano de MediaPipe y la resolución REAL del vídeo. Y una grabación de 5 s
+// con los 21 puntos crudos, para medir fuera de la app por qué falla
+// (herramientas/comparar_rasgos_senas.js --diagnostico).
+function senasPintarDiag(lec,info,hayMano){
+  if(!senasDiag)return;
+  const ahora=performance.now();
+  if(ahora-senasDiagUlt<100)return;     // diez veces por segundo basta para leerlo
+  senasDiagUlt=ahora;
+  const t=senasTamVideo(),partes=[];
+  if(!hayMano)partes.push('Sin mano');
+  else if(!lec)partes.push('Sin ejemplos con que comparar');
+  else partes.push(`Más cercana: ${lec.cercana} · distancia ${senasNum(lec.dmin)} · umbral «?» ${senasNum(lec.umbral)}${lec.lejosCuadro?' (pasa: «?»)':''}`);
+  if(hayMano)partes.push(`mano según MediaPipe: ${info.label||'sin etiqueta'} (${senasNum(typeof info.score==='number'?info.score:null)})`);
+  partes.push(`vídeo ${t.w}×${t.h}`);
+  if(senasLector)partes.push(`rasgos: ${senasLector.representacion}`);
+  senasEl('senas-diag').textContent=partes.join(' · ');
+}
+function senasFechaArchivo(){return new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');}
+function senasDescargar(nombre,datos){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(datos)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function senasBotonDiag(){
+  const b=senasEl('senas-diag-btn'),g=senasEl('senas-diag-grabar');
+  b.setAttribute('aria-pressed',senasDiag?'true':'false');
+  senasEl('senas-diag').hidden=!senasDiag;
+  g.hidden=!senasDiag;
+  if(!senasDiagGrab)g.textContent='Grabar diagnóstico (5 s)';
+}
+function senasDiagCuadro(ahora,lm,info,v,lec){
+  const g=senasDiagGrab;
+  if(!g)return;
+  const t=Math.round(ahora-g.desde);
+  if(!lm){g.cuadros.push({t,mano:null});return;}
+  const r4=n=>Math.round(n*1e4)/1e4;
+  g.cuadros.push({
+    t,mano:info.label||null,puntuacion:typeof info.score==='number'?r4(info.score):null,
+    lm:lm.flatMap(p=>[r4(p.x),r4(p.y),r4(p.z||0)]),v,
+    cercana:lec?lec.cercana:null,distancia:lec?r4(lec.dmin):null,umbral:lec&&lec.umbral?r4(lec.umbral):null,
+    lectura:lec?(lec.letra||'?'):null,dudosa:lec?!!lec.dudosa:null
+  });
+}
+function senasDiagTick(ahora){
+  const g=senasDiagGrab;
+  if(!g)return;
+  const queda=SENAS_DIAG_MS-(ahora-g.desde);
+  if(queda>0){senasEl('senas-diag-grabar').textContent=`Grabando… ${Math.ceil(queda/1000)} s`;return;}
+  senasDiagGrab=null;
+  const t=senasTamVideo();
+  const conMano=g.cuadros.filter(c=>c.lm).length;
+  senasDescargar('senas_diagnostico_'+senasFechaArchivo()+'.json',{
+    tipo:'diagnostico-senas',version:1,fecha:new Date().toISOString(),
+    video:{ancho:t.w,alto:t.h},pantalla:{ancho:window.innerWidth,alto:window.innerHeight},
+    fuente:senasFuente,representacion:senasLector?senasLector.representacion:null,
+    letras:senasInfoMuestras?senasInfoMuestras.letras:[],umbral:senasLector?senasLector.umbral:null,
+    ajustes:PINCHDRAW_SENAS.AJUSTES,cuadros:g.cuadros
+  });
+  senasAviso(`Diagnóstico guardado: ${g.cuadros.length} cuadros en 5 s, ${conMano} con la mano a la vista.`);
+  senasBotonDiag();
+}
+
+// ── Enseñar letras ─────────────────────────────────────────────────
+function senasLlenarSelector(){
+  const s=senasEl('senas-t-letra');
+  if(!s||s.options.length)return;
+  const grupo=(titulo,lista)=>{
+    const g=document.createElement('optgroup');g.label=titulo;
+    for(const l of lista){const o=document.createElement('option');o.value=l;o.textContent=l;g.appendChild(o);}
+    s.appendChild(g);
+  };
+  grupo('Las de las fórmulas de ahora',SENAS_LETRAS_PRIMERO);
+  grupo('Otras letras (sólo las quietas)','BDEFGIKLMPQRSTUVWXY'.split(''));
+  grupo('Números (subíndices)','23456789'.split(''));
+}
+let senasTEstadoUlt='';
+function senasTEstado(txt){
+  if(txt===senasTEstadoUlt)return;
+  senasTEstadoUlt=txt;
+  senasEl('senas-t-estado').textContent=txt;
+}
+function senasBotonGrabar(){
+  const b=senasEl('senas-t-grabar');
+  const ocupada=senasGrabadora&&senasGrabadora.fase!=='libre';
+  b.textContent=ocupada?'■ Cancelar toma':'● Grabar toma';
+  senasEl('senas-t-letra').disabled=!!ocupada;
+}
+function senasPintarTaller(){
+  if(!senasDisponible()||!senasEl('senas-t-resumen'))return;
+  const S=PINCHDRAW_SENAS,r=S.resumenTomas(senasTomas),cont=senasEl('senas-t-resumen');
+  cont.textContent='';
+  if(!r.lista.length){
+    const c=document.createElement('span');c.className='senas-chip';c.textContent='Todavía no hay tomas';cont.appendChild(c);
+  }
+  for(const e of r.lista){
+    const c=document.createElement('span');
+    c.className='senas-chip '+(e.faltan?'falta':'lista');
+    c.textContent=e.faltan?`${e.letra}: ${e.tomas} de ${r.minTomas}`:`${e.letra}: ${e.tomas} tomas ✓`;
+    cont.appendChild(c);
+  }
+  const falta=r.incompletas.map(e=>`la ${e.letra} (${e.faltan===1?'1 toma más':e.faltan+' tomas más'})`);
+  senasEl('senas-t-falta').textContent=falta.length
+    ? `Falta${r.incompletas.length>1||r.incompletas[0].faltan>1?'n':''} tomas: ${falta.join(', ')}.`
+    : (r.listas.length<2?`Graba al menos 2 letras con ${r.minTomas} tomas cada una para poder medir y leer con tus tomas.`:'');
+  senasEl('senas-t-medir').disabled=r.listas.length<2;
+  senasEl('senas-t-usar').disabled=!r.puedeLeer||senasFuente==='propias';
+  senasEl('senas-base').disabled=senasFuente==='base'||!senasBaseValida();
+  senasEl('senas-t-exportar').disabled=!senasTomas.length;
+  senasEl('senas-t-borrar').disabled=!S.ultimaToma(senasTomas,senasEl('senas-t-letra').value);
+  senasEl('senas-t-fuente').textContent=!senasLector?'Ahora no se lee con nada.'
+    :(senasFuente==='base'?`Ahora se lee con las señas base (${senasInfoMuestras.letras.join(' ')}).`
+      :`Ahora se lee con tus tomas (${senasInfoMuestras.letras.join(' ')}).`);
+}
+// Avanza la grabación de una toma. Devuelve true mientras hay una en marcha
+// (o acaba de terminar): entonces la letra grande enseña la cuenta atrás.
+function senasPasoTaller(ahora,cuadro){
+  if(!senasGrabadora||senasGrabadora.fase==='libre')return false;
+  const st=senasGrabadora.actualizar(ahora,cuadro),barra=senasEl('senas-t-progreso');
+  if(st.fase==='cuenta'){
+    senasLetraGrande(String(st.segundos),false);
+    senasTEstado(`Prepárate: haz la ${st.letra} y mantén la mano quieta. Empieza en ${st.segundos}…`);
+    barra.style.width='0%';
+  }else if(st.fase==='grabando'){
+    senasLetraGrande('●',false);
+    senasTEstado(`Grabando la ${st.letra}: ${st.cuadros} cuadros. No muevas la mano.`);
+    barra.style.width=Math.round(st.progreso*100)+'%';
+  }else if(st.fase==='hecha'){
+    barra.style.width='0%';
+    senasBotonGrabar();
+    if(!st.ok){senasTEstado(st.motivo);senasPintarTaller();return true;}
+    senasTomas=senasTomas.concat(st.muestras);
+    const guardado=senasGuardarTomas();
+    const e=PINCHDRAW_SENAS.resumenTomas(senasTomas).lista.find(x=>x.letra===st.letra);
+    let txt=`Toma guardada: ${st.letra}, ${st.cuadros} cuadros (${e.tomas} ${e.tomas===1?'toma':'tomas'} de la ${st.letra}).`;
+    txt+=e.faltan?` Para leerla le falta${e.faltan>1?'n':''} ${e.faltan===1?'1 toma':e.faltan+' tomas'}.`:' Ya tiene las tomas que hacen falta.';
+    if(!guardado)txt+=' No se pudo guardar en el navegador: exporta las tomas para no perderlas.';
+    senasTEstado(txt);
+    if(senasFuente==='propias')senasUsar('propias');   // el lector aprende la toma nueva
+    senasPintarTaller();
+  }
+  return true;
+}
+function senasCambiarVista(v){
+  senasVista=v;
+  document.body.dataset.senasVista=v;
+  senasEl('senas-info').hidden=v!=='leer';
+  senasEl('senas-taller').hidden=v!=='ensenar';
+  if(v!=='ensenar'&&senasGrabadora&&senasGrabadora.fase!=='libre')senasGrabadora.cancelar();
+  senasBotonGrabar();
+  senasUltimo='';senasLetraUlt='';
+  if(senasLector){senasLector.reiniciar();senasConfirmador.reiniciar();}
+  senasPintarTaller();
+  if(v==='ensenar'){
+    senasTEstado('Elige una letra y pulsa «Grabar toma»: cuenta 3-2-1 y graba 3 s. Entre tomas cambia un poco la mano: más cerca, más lejos, algo girada.');
+    senasLetraGrande('—',true);
+  }else{
+    senasPintar(senasBienvenida(),'',false,0);
+    senasMesaPrev=[];senasPintarMesa();
+  }
+  if(typeof medirZonas==='function')medirZonas();
+}
+function senasMedirYMostrar(){
+  const S=PINCHDRAW_SENAS,min=S.AJUSTES.MIN_TOMAS_ENSENAR,out=senasEl('senas-t-medida');
+  const m=S.medir(senasTomas,{minTomas:min});
+  out.textContent='';
+  const p=(txt,clase)=>{const d=document.createElement('p');d.textContent=txt;if(clase)d.className=clase;out.appendChild(d);return d;};
+  if(!m.ok){
+    p(m.error+(m.faltan.length?' Faltan tomas de: '+m.faltan.join(', ')+'.':''));
+    senasTEstado('No se puede medir todavía.');
+    return;
+  }
+  const q=S.medirInterrogantes(senasTomas,{minTomas:min});
+  p(`Acierto (cada toma contra las demás): ${senasPc(m.acierto)}. Con una toma que no ha visto de una letra que conoce, dice «?» en el ${senasPc(q.falsos||0)} de los cuadros.`);
+  if(m.alarmas.length){
+    for(const a of m.alarmas)p(`⚠ La ${a.hizo} se lee como ${a.leyo} el ${senasPc(a.p)} de las veces (más del 10 %). Graba otra toma de la ${a.hizo}, más marcada, o bórrala y repítela.`,'senas-alarma');
+  }else p('Ninguna confusión pasa del 10 %.');
+  if(m.faltan.length)p(`Sin medir (menos de ${min} tomas): ${m.faltan.join(', ')}.`);
+  p('En cada fila, la letra que hiciste; en cada columna, lo que leyó (en % de cuadros). Lo ideal: todo en la diagonal.');
+  const tabla=document.createElement('table');tabla.className='senas-tabla';
+  const cap=document.createElement('caption');cap.textContent='Confusiones (%)';tabla.appendChild(cap);
+  const cab=document.createElement('tr');
+  const vacio=document.createElement('th');vacio.scope='col';vacio.textContent='hizo \\ leyó';cab.appendChild(vacio);
+  for(const c of m.letras){const th=document.createElement('th');th.scope='col';th.textContent=c;cab.appendChild(th);}
+  tabla.appendChild(cab);
+  for(const f of m.validas){
+    const tr=document.createElement('tr');
+    const th=document.createElement('th');th.scope='row';th.textContent=f;tr.appendChild(th);
+    for(const c of m.letras){
+      const td=document.createElement('td'),fr=m.matriz[f][c]/m.total[f];
+      td.textContent=Math.round(fr*100)+'';
+      if(c===f)td.className='senas-celda-bien';
+      else if(fr>S.AJUSTES.UMBRAL_ALARMA)td.className='senas-celda-alarma';
+      tr.appendChild(td);
+    }
+    tabla.appendChild(tr);
+  }
+  out.appendChild(tabla);
+  senasTEstado(m.alarmas.length?'Medido: hay confusiones que vigilar (en amarillo).':'Medido: tus tomas se distinguen bien entre sí.');
+}
+
+function procesarSena(lm){
+  if(!senasDisponible()){senasPintar('No cargó el módulo de señas.','',false,0);return;}
+  const ahora=performance.now();
+  senasDiagTick(ahora);
+  senasManoPx=senasAPantalla(lm[9]);
+  // draw() corre más rápido que la cámara: sólo se lee (y se graba) cuando
+  // MediaPipe ha entregado un cuadro NUEVO, no el mismo dos veces.
+  const nuevo=handsSeq!==senasSeqVisto;senasSeqVisto=handsSeq;
+  if(!nuevo){senasPasoTaller(ahora,null);return;}
+  const info=handsInfo[0]||{};
+  const t=senasTamVideo(),mano=info.label==='Left'?'Left':'Right';
+  const v=PINCHDRAW_SENAS.vectorizar(lm,mano,(t.w||640)/(t.h||480));
+  const grabando=senasPasoTaller(ahora,{v,mano});
+  const lec=senasLector?senasLector.leer(v):null;
+  senasDiagCuadro(ahora,lm,info,v,lec);
+  senasPintarDiag(lec,info,true);
+  if(!senasLector){senasPintar(senasBienvenida(),'',false,0);return;}
+  if(senasVista==='ensenar'){
+    // Enseñando no se escribe nada: la letra grande sólo dice qué lee ahora.
+    if(!grabando)senasLetraGrande(lec.lejos?'?':lec.letra,lec.lejos||lec.dudosa);
+    return;
+  }
+  senasPinza(lm,v);
+  if(senasAgarre&&senasAgarre.agarrada!==null){
+    // Con una bolita en la mano no se escriben letras.
+    senasConfirmador.alimentar(null,ahora);
+    const el=senasBolitas()[senasAgarre.agarrada];
+    senasPintar(`Moviendo ${el?el.querySelector('span').textContent:'la bolita'}: abre los dedos para soltarla.`,'',false,0);
+    return;
+  }
+  const ev=senasConfirmador.alimentar(lec,ahora);
+  if(ev&&senasTexto.length<24)senasTexto+=ev.letra;
+  const prog=senasConfirmador.progreso(ahora);
+  if(lec.lejos)senasPintar('Esa forma no se parece a ninguna de las grabadas.','?',true,0);
+  else if(lec.dudosa)senasPintar(`Dudo entre varias: «${lec.letra}» ganó el ${Math.round(lec.fraccion*100)} % de los últimos cuadros.`,lec.letra,true,0);
+  else senasPintar(`Leo «${lec.letra}». Mantenla ${(PINCHDRAW_SENAS.AJUSTES.CONFIRMAR_MS/1000).toFixed(1).replace('.',',')} s para escribirla.`,lec.letra,false,prog);
+}
+function senasSinMano(){
+  if(!senasDisponible())return;
+  const ahora=performance.now();
+  senasDiagTick(ahora);
+  const nuevo=handsSeq!==senasSeqVisto;senasSeqVisto=handsSeq;
+  const grabando=senasPasoTaller(ahora,null);
+  if(nuevo)senasDiagCuadro(ahora,null,null,null,null);
+  senasPintarDiag(null,{},false);
+  if(senasAgarre)senasEventoPinza(senasAgarre.alimentar(null,null,[]));   // sin mano, se suelta
+  if(!senasLector)return;
+  senasLector.reiniciar();senasConfirmador.alimentar(null,ahora);
+  if(senasVista==='ensenar'){if(!grabando)senasLetraGrande('—',true);return;}
+  // Sin mano, el panel explica qué señas conoce (si no, la bienvenida duraba un cuadro).
+  senasPintar(senasBienvenida(),'',false,0);
+}
+
+// El modo señas es el tercer valor del botón de modo (niño → profesional →
+// señas). No es un tercer valor de data-modo: data-modo decide CUÁNTA
+// información enseñan las fichas y aquí no hay fichas; data-senas cambia la
+// PANTALLA entera (cámara limpia, sin dibujo).
+function senasActivar(on){
+  senasModo=!!on;
+  document.body.dataset.senas=senasModo?'si':'no';
+  senasEl('senas-hud').hidden=!senasModo;
+  senasUltimo='';senasLetraUlt='';
+  if(!senasModo){
+    if(senasGrabadora)senasGrabadora.cancelar();
+    senasDiagGrab=null;
+  }
+  if(senasLector){senasLector.reiniciar();senasConfirmador.reiniciar();}
+  senasAsegurarVideo();
+  const btn=document.getElementById('btn-modo');
+  if(senasModo&&btn){btn.textContent='🤟 MODO SEÑAS';btn.setAttribute('aria-pressed','true');}
+  if(senasModo)senasCambiarVista('leer');
+  senasBarraUlt=-1;senasColocarPaneles();
+  senasMascotaAplicar();
+  if(typeof medirZonas==='function')medirZonas();
+}
+// La cámara de verdad, a pantalla completa. Se engancha al mismo stream que
+// ya abrió la app (no pide la cámara otra vez) en cuanto ese stream existe.
+function senasAsegurarVideo(){
+  const v=senasEl('senas-video');
+  if(!senasModo){if(!v.paused)v.pause();return;}
+  if(camStream&&v.srcObject!==camStream){v.srcObject=camStream;v.play().catch(()=>{});}
+  else if(v.srcObject&&v.paused)v.play().catch(()=>{});
+}
+senasEl('senas-borrar').addEventListener('click',()=>{senasTexto=senasTexto.slice(0,-1);senasUltimo='';senasPintar('Letra borrada.','',false,0);});
+senasEl('senas-limpiar').addEventListener('click',()=>{senasTexto='';senasUltimo='';senasPos=[];const rc=senasEl('senas-reaccion');rc.hidden=true;rc.textContent='';senasPintar('Escrito borrado.','',false,0);});
+senasEl('senas-ensenar').addEventListener('click',()=>senasCambiarVista('ensenar'));
+senasEl('senas-t-cerrar').addEventListener('click',()=>senasCambiarVista('leer'));
+senasEl('senas-diag-btn').addEventListener('click',()=>{senasDiag=!senasDiag;senasDiagUlt=0;if(!senasDiag)senasDiagGrab=null;senasBotonDiag();});
+senasEl('senas-diag-grabar').addEventListener('click',()=>{
+  if(senasDiagGrab)return;
+  senasDiagGrab={desde:performance.now(),cuadros:[]};
+  senasAviso('Grabando 5 s de diagnóstico: haz la letra que falla y sostenla.');
+});
+senasEl('senas-t-letra').addEventListener('change',senasPintarTaller);
+senasEl('senas-t-grabar').addEventListener('click',()=>{
+  if(!senasGrabadora)return;
+  if(senasGrabadora.fase!=='libre'){
+    senasGrabadora.cancelar();senasBotonGrabar();senasEl('senas-t-progreso').style.width='0%';
+    senasTEstado('Toma cancelada: no se guardó nada.');
+    return;
+  }
+  senasGrabadora.empezar(senasEl('senas-t-letra').value,performance.now());
+  senasBotonGrabar();
+});
+senasEl('senas-t-borrar').addEventListener('click',()=>{
+  const l=senasEl('senas-t-letra').value,t=PINCHDRAW_SENAS.ultimaToma(senasTomas,l);
+  if(!t)return;
+  senasTomas=PINCHDRAW_SENAS.quitarToma(senasTomas,l,t);
+  const guardado=senasGuardarTomas();
+  if(senasFuente==='propias')senasUsar('propias');
+  senasPintarTaller();
+  senasTEstado(`Borrada la última toma de la ${l}.`+(guardado?'':' No se pudo guardar el cambio en el navegador.'));
+});
+senasEl('senas-t-medir').addEventListener('click',()=>{
+  senasEl('senas-t-medida').textContent='Midiendo…';
+  setTimeout(senasMedirYMostrar,30);    // deja pintar el «Midiendo…» antes de la cuenta
+});
+senasEl('senas-t-usar').addEventListener('click',()=>{
+  if(senasUsar('propias')&&senasFuente==='propias')senasTEstado(`Ahora se lee con tus tomas: ${senasInfoMuestras.letras.join(' ')}.`);
+});
+senasEl('senas-base').addEventListener('click',()=>{
+  if(senasUsar('base'))senasTEstado('Ahora se lee con las señas base. Tus tomas siguen guardadas.');
+});
+senasEl('senas-t-exportar').addEventListener('click',()=>{
+  if(!senasTomas.length)return;
+  const r=PINCHDRAW_SENAS.resumenTomas(senasTomas);
+  senasDescargar('senas_tomas_'+senasFechaArchivo()+'.json',PINCHDRAW_SENAS.exportarTomas(senasTomas));
+  senasTEstado(`Exportadas ${r.lista.reduce((s,e)=>s+e.tomas,0)} tomas (${senasTomas.length} cuadros) de ${r.lista.map(e=>e.letra).join(' ')}.`);
+});
+senasEl('senas-importar').addEventListener('click',()=>senasEl('senas-archivo').click());
+senasEl('senas-archivo').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';
+  if(!f)return;
+  if(f.size>SENAS_MAX_BYTES){senasTEstado('Ese archivo es demasiado grande para ser una exportación de tomas.');return;}
+  let datos;
+  try{datos=JSON.parse(await f.text());}
+  catch(err){senasTEstado('Ese archivo no es un JSON válido.');return;}
+  const v=PINCHDRAW_SENAS.validarEjemplos(datos);
+  if(!v.ok){senasTEstado('No sirve como tomas: '+v.error);return;}
+  const r=PINCHDRAW_SENAS.fusionarTomas(senasTomas,v.muestras);
+  senasTomas=r.muestras;
+  const guardado=senasGuardarTomas();
+  const usa=PINCHDRAW_SENAS.resumenTomas(senasTomas).puedeLeer&&senasUsar('propias')&&senasFuente==='propias';
+  senasPintarTaller();
+  senasTEstado(`Importadas ${r.anadidas} ${r.anadidas===1?'toma':'tomas'} de ${v.letras.join(' ')}`+
+    (r.repetidas?` (${r.repetidas} ya estaban y no se duplicaron)`:'')+'.'+
+    (usa?' Ahora se lee con tus tomas.':'')+
+    (guardado?'':' No se pudo guardar en el navegador: tendrás que importarlas otra vez.'));
+});
+senasCargarGuardados();
+
 
 // ══════════════════════════════════════════════════════
 //  AYUDA CONTEXTUAL — descubribilidad del modo lápiz
@@ -2190,8 +3189,10 @@ function initMediaPipe(){
   videoElement.style.display='none';
   document.body.appendChild(videoElement);
   mpHands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
-  mpHands.setOptions({maxNumHands:1,modelComplexity:perf.complejidad,minDetectionConfidence:0.75,minTrackingConfidence:0.6});
-  mpHands.onResults(r=>{handsData=r.multiHandLandmarks||[];});
+  // Mismas opciones que la página de regrabar (OPCIONES_MANOS en js/pinchdraw-senas.js).
+  const opMano=(typeof PINCHDRAW_SENAS!=='undefined')?PINCHDRAW_SENAS.OPCIONES_MANOS:{maxNumHands:1,minDetectionConfidence:0.75,minTrackingConfidence:0.6};
+  mpHands.setOptions(Object.assign({},opMano,{modelComplexity:perf.complejidad}));
+  mpHands.onResults(r=>{handsData=r.multiHandLandmarks||[];handsInfo=r.multiHandedness||[];handsSeq++;});
 }
 
 function lmDist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
@@ -4702,12 +5703,20 @@ new p5(p=>{
   const btnBorrarPunto=document.getElementById('btn-borrar-punto');
   const btnExport=document.getElementById('btn-export');
 
-  function lm2c(lm){return{x:p.width-lm.x*p.width,y:lm.y*p.height};}
+  // En modo señas el vídeo va con object-fit: contain, y los puntos se pasan con
+  // la misma cuenta (senasT, una vez por cuadro). En los otros modos el vídeo
+  // del lienzo se estira a la pantalla, así que basta con escalar.
+  let senasT=null;
+  function lm2c(lm){
+    if(senasT)return PINCHDRAW_SENAS.aPantalla(lm,senasT);
+    return{x:p.width-lm.x*p.width,y:lm.y*p.height};
+  }
 
   function drawSkel(lm,dr){
-    const col=dr?CHA:CH,al=dr?180:90;
-    CONNECTIONS.forEach(([a,b])=>{const pa=lm2c(lm[a]),pb=lm2c(lm[b]);p.stroke(col[0],col[1],col[2],al);p.strokeWeight(PAL.manoGrosor);p.line(pa.x,pa.y,pb.x,pb.y);});
-    lm.forEach((lk,i)=>{const pos=lm2c(lk),tip=TIPS.includes(i);p.fill(col[0],col[1],col[2],al+40);p.noStroke();p.circle(pos.x,pos.y,tip?9:5);});
+    // En modo señas el esqueleto va sobre vídeo real: color vivo y opaco para que se vea.
+    const col=senasModo?[0,230,160]:(dr?CHA:CH),al=senasModo?235:(dr?180:90);
+    CONNECTIONS.forEach(([a,b])=>{const pa=lm2c(lm[a]),pb=lm2c(lm[b]);p.stroke(col[0],col[1],col[2],al);p.strokeWeight(senasModo?PAL.manoGrosor+2.5:PAL.manoGrosor);p.line(pa.x,pa.y,pb.x,pb.y);});
+    lm.forEach((lk,i)=>{const pos=lm2c(lk),tip=TIPS.includes(i);p.fill(col[0],col[1],col[2],al+40);p.noStroke();p.circle(pos.x,pos.y,senasModo?(tip?13:8):(tip?9:5));});
   }
 
   function drawPinch(x,y){const c=PAL.pinza;p.noFill();p.stroke(c[0],c[1],c[2],180);p.strokeWeight(PAL.manoGrosor+0.6);p.circle(x,y,24);p.fill(c[0],c[1],c[2]);p.noStroke();p.circle(x,y,7);}
@@ -5062,7 +6071,10 @@ new p5(p=>{
     const _t0=(PERF||perfLabActivo)?performance.now():0;
     // Con videoCSS el vídeo lo pinta el compositor detrás del canvas, así que el
     // canvas debe quedar transparente. Sin él, comportamiento actual.
-    if(perf.videoCSS) p.clear();
+    // En modo señas el lienzo es transparente: debajo está la cámara sin filtros.
+    senasT=senasModo?senasTransformacion(p.width,p.height):null;
+    if(senasModo){p.clear();senasAsegurarVideo();}
+    else if(perf.videoCSS) p.clear();
     else{
       const f=PAL.fondo;
       p.background(f[0],f[1],f[2]);
@@ -5071,14 +6083,17 @@ new p5(p=>{
       if(PAL.video&&vc&&vc.elt.readyState>=2){p.push();p.translate(p.width,0);p.scale(-1,1);p.tint(255,75);p.image(vc,0,0,p.width,p.height);p.pop();p.fill(f[0],f[1],f[2],165);p.noStroke();p.rect(0,0,p.width,p.height);}
     }
     const _t1=(PERF||perfLabActivo)?performance.now():0;
-    if(gridG) p.image(gridG,0,0);   // rejilla ya dibujada (ver construirGrid)
-    p.image(dc,0,0);
+    if(!senasModo){
+      if(gridG) p.image(gridG,0,0);   // rejilla ya dibujada (ver construirGrid)
+      p.image(dc,0,0);
+    }
     const _t2=(PERF||perfLabActivo)?performance.now():0;
     if(handsData.length>0){
       const lm=handsData[0],pi=isPinching(lm),po=isPalmOpen(lm);
       // Las dos opciones siguen disponibles: isPinching(lm) e isOnlyIndexExtended(lm).
-      const dr=isDrawingGesture(lm)&&!po;
-      if(corrT>0){corrT--;if(!corrT){setBadge('● MANO','');}}
+      const dr=!senasModo&&isDrawingGesture(lm)&&!po;
+      if(senasModo){setBadge('🤟 LEYENDO SEÑAS','');procesarSena(lm);}
+      else if(corrT>0){corrT--;if(!corrT){setBadge('● MANO','');}}
       else if(dr){setBadge(`✍ DIBUJANDO (${drawingMode==='pinza'?'pinza':'dedo índice'})`,'pinching');}
       else if(po){setBadge('🖐 PAUSADO','open');}
       else{setBadge('● MANO','');}
@@ -5095,10 +6110,18 @@ new p5(p=>{
 
       wasD=dr;
       p.noStroke();drawSkel(lm,dr);
-      if(pi)drawPinch(px,py);
+      if(senasModo){
+        // Sólo el esqueleto y, con la pinza cerrada, un aro donde agarra.
+        if(senasAgarre&&senasAgarre.cerrada){
+          const a=lm2c(lm[4]),b=lm2c(lm[8]);
+          p.noFill();p.stroke(255,209,102,240);p.strokeWeight(3);p.circle((a.x+b.x)/2,(a.y+b.y)/2,senasAgarre.agarrada!==null?46:30);
+        }
+      }
+      else if(pi)drawPinch(px,py);
       else{const tip=lm2c(lm[INDEX_TIP]),y1=PAL.yema,y2=PAL.yemaRelleno;p.noFill();p.stroke(y1[0],y1[1],y1[2],y1[3]);p.strokeWeight(PAL.manoGrosor*0.9);p.circle(tip.x,tip.y,26);p.fill(y2[0],y2[1],y2[2],y2[3]);p.noStroke();p.circle(tip.x,tip.y,7);}
     }else{
       setBadge('SIN MANO','');ultimaMano=null;
+      if(senasModo)senasSinMano();
       if(wasD)finalize();
       if(cambio) actualizarFeedbackEnVivo(true);
       wasD=false;
@@ -5297,9 +6320,20 @@ function aplicarModo(modo){
 }
 
 function alternarModo(){
-  const nuevo = esModoPro() ? 'nino' : 'pro';
-  localStorage.setItem(MODO_KEY, nuevo);
-  aplicarModo(nuevo);
+  // niño → profesional → señas → niño
+  if(senasModo){
+    senasActivar(false);
+    localStorage.setItem(MODO_KEY, 'nino');
+    aplicarModo('nino');
+    return;
+  }
+  if(esModoPro()){
+    localStorage.setItem(MODO_KEY, 'senas');
+    senasActivar(true);
+    return;
+  }
+  localStorage.setItem(MODO_KEY, 'pro');
+  aplicarModo('pro');
 }
 
 // ── Barra de estado con las credenciales de los modelos ─────────────
@@ -5682,6 +6716,8 @@ document.getElementById('smiles-input').addEventListener('keydown', ev => {
   if(ev.key === 'Enter') analizarSmilesManual();
 });
 aplicarModo(modoGuardado());
+// modoGuardado() sólo conoce niño/pro; el modo señas se recupera aparte.
+try{ if(localStorage.getItem(MODO_KEY)==='senas'){ aplicarModo('pro'); senasActivar(true); } }catch(e){}
 /*
  * Exterior se aplica aquí, al evaluar el script, pero SÓLO la mitad de CSS:
  * `aplicarPaletaLienzo` todavía es null porque p5 no ha llamado a setup(), y
