@@ -293,6 +293,9 @@
       font-family:'Courier New',monospace;font-size:14px;line-height:1.4;color:#e6ebf2;}
     body[data-senas-lateral="si"] #senas-reaccion{top:auto;bottom:12px;width:var(--senas-barra,260px);max-height:calc(100vh - 340px);}
     body:not([data-senas="si"]) #senas-reaccion{display:none;}
+    /* Si a la izquierda tapaba bolitas, la ficha pasa a la derecha (bajo Carbonito si está). */
+    body:not([data-senas-lateral="si"]) #senas-reaccion.otro-lado{left:auto;right:12px;}
+    body:not([data-senas-lateral="si"]) #senas-reaccion.otro-lado.bajo-mascota{top:232px;max-height:calc(100vh - 256px);}
     /* Carbonito, la mascota de Explosive Lab: arriba a la derecha, sin tapar nada que se pulse. */
     #senas-mascota{position:fixed;top:72px;right:12px;width:150px;height:150px;z-index:20;pointer-events:none;}
     #senas-mascota[hidden],body:not([data-senas="si"]) #senas-mascota{display:none;}
@@ -1288,14 +1291,25 @@
        navegador sigue componiendo el lienzo por detrás. */
     #girar{display:none;}
     @media (orientation: portrait) and (max-width: 600px){
-      body > *{display:none !important;}
-      body > #girar{
+      /* En MODO SEÑAS el vertical sí vale: no se dibuja, sólo se lee la mano. */
+      body:not([data-senas="si"]) > *{display:none !important;}
+      body:not([data-senas="si"]) > #girar{
         display:flex !important;
         position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;
         flex-direction:column;align-items:center;justify-content:center;
         gap:18px;padding:32px 24px;text-align:center;background:#05070b;
         font-family:'Courier New',monospace;}
       #girar-icono{font-size:56px;line-height:1;}
+      /* Modo señas en vertical: sin título (se montaba sobre el aviso de mano),
+         Carbonito más pequeño y panel más compacto para dejar ver la cámara. */
+      body[data-senas="si"] #branding{display:none !important;}
+      body[data-senas="si"] #senas-mascota{width:72px;height:72px;top:64px;}
+      body[data-senas="si"] #senas-hud{padding:8px;gap:8px;}
+      body[data-senas="si"] #senas-letra{font-size:40px;min-width:36px;}
+      body[data-senas="si"] #senas-estado{font-size:12px;line-height:1.3;}
+      body[data-senas="si"] #senas-escrito{font-size:17px;letter-spacing:2px;}
+      body[data-senas="si"] .senas-btn{font-size:12px;padding:4px 8px;}
+      #girar-senas{font:15px 'Courier New',monospace;color:#06d6a0;background:#0d1219;border:1px solid #06d6a0;border-radius:8px;padding:12px 16px;min-height:44px;cursor:pointer;}
       #girar-titulo{font-size:17px;letter-spacing:3px;color:#fff;}
       #girar-texto{font-size:14px;line-height:1.7;color:#a8b6c6;max-width:32ch;
         font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
@@ -1542,6 +1556,7 @@
   <div id="girar-titulo">GIRA EL APARATO</div>
   <div id="girar-texto">PinchDraw dibuja sobre lo que ve la cámara y necesita la
     pantalla apaisada. Gira el teléfono y la app vuelve sola.</div>
+  <button type="button" id="girar-senas">🤟 Usar el modo señas en vertical</button>
 </div>
 
 <div id="catalogo-modal" class="hidden">
@@ -1782,7 +1797,7 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"></script>
 <script src="molecules_250.js?v=be9108ee10"></script>
 <!-- Límites legales y estatus regulatorio. Generado por
@@ -1790,7 +1805,7 @@
 <script src="normativa.js?v=642dda9591"></script>
 <script src="elementos_quimicos.js?v=ee39e256ab"></script>
 <script src="pinchdraw-trazos.js?v=d2af85020e"></script>
-<script src="pinchdraw-senas.js?v=75031cf97f"></script>
+<script src="pinchdraw-senas.js?v=0b22fda583"></script>
 <script src="explosive-motor-quimico.js?v=619af6f27c"></script>
 <script src="senas_base.js?v=be5ece5ba6"></script>
 
@@ -2493,6 +2508,17 @@ function senasPintarMesa(){
   const nuevas=[];
   // Lo que se estuviera moviendo deja de existir: se suelta.
   senasArrastre=null;senasPinzaBase=null;if(senasAgarre)senasAgarre.reiniciar();
+  // Dónde está en la PANTALLA cada bolita colocada a mano, antes de rehacer la
+  // mesa. Su posición se guarda relativa a su hueco en la fila, y la fila se
+  // recentra al llegar otra letra: sin esto la bolita se corría sola (40 px,
+  // medido el 24 nov 2026). Las que nadie movió siguen a la fila.
+  const clavesAntes=senasMesaPrev.slice();
+  const fijas=senasBolitas().map((el,k)=>{
+    const q=senasPos[k];
+    if(!q||!(q.dx||q.dy))return null;
+    const r=el.querySelector('i').getBoundingClientRect();
+    return {x:r.left+r.width/2,y:r.top+r.height/2};
+  });
   senasPos=lista.map((b,i)=>claves[i]===senasMesaPrev[i]&&senasPos[i]?senasPos[i]:{dx:0,dy:0});
   mesa.textContent='';
   lista.forEach((b,i)=>{
@@ -2513,6 +2539,16 @@ function senasPintarMesa(){
   });
   senasMesaPrev=claves;
   senasColocarMesa();
+  // Las colocadas a mano vuelven exactamente al punto de pantalla donde estaban.
+  senasBolitas().forEach((el,k)=>{
+    const f=fijas[k];
+    if(!f||claves[k]!==clavesAntes[k])return;
+    const r=el.querySelector('i').getBoundingClientRect(),q=senasPos[k];
+    el.style.transition='none';
+    senasMoverBolita(k,q.dx+f.x-(r.left+r.width/2),q.dy+f.y-(r.top+r.height/2));
+    el.getBoundingClientRect();
+    el.style.transition='';
+  });
   const desde=senasManoPx||{x:window.innerWidth/2,y:window.innerHeight/2};
   // Con «reducir movimiento», las bolitas aparecen en su sitio sin volar.
   for(const el of nuevas)if(senasQuieto()){el.dataset.desdeX=Math.round(desde.x);el.dataset.desdeY=Math.round(desde.y);}
@@ -2658,6 +2694,28 @@ function senasMostrarReaccion(x){
   const cerrar=document.createElement('button');cerrar.type='button';cerrar.className='senas-btn';cerrar.textContent='Cerrar';
   cerrar.addEventListener('click',()=>{caja.hidden=true;caja.textContent='';});
   caja.appendChild(cerrar);
+  senasApartarFicha();
+}
+// La ficha no puede tapar las bolitas que se acaban de juntar: si al abrirse
+// pisa alguna, se prueba el otro lado de la pantalla y se queda donde tape menos.
+function senasApartarFicha(){
+  const caja=senasEl('senas-reaccion');
+  if(caja.hidden||document.body.dataset.senasLateral==='si')return;
+  const pisa=()=>{const f=caja.getBoundingClientRect();
+    return senasCirculos().filter(c=>c.x+c.r>f.left&&c.x-c.r<f.right&&c.y+c.r>f.top&&c.y-c.r<f.bottom).length;};
+  caja.classList.remove('otro-lado','bajo-mascota');caja.style.maxHeight='';
+  const aqui=pisa();
+  if(aqui){
+    const m=senasEl('senas-mascota');
+    caja.classList.toggle('bajo-mascota',!!m&&!m.hidden&&m.getBoundingClientRect().width>0);
+    caja.classList.add('otro-lado');
+    if(pisa()>=aqui)caja.classList.remove('otro-lado','bajo-mascota');
+  }
+  // Tampoco puede tapar los botones del panel: se corta encima y su texto se
+  // desplaza por dentro (en la derecha tapaba «Borrar letra», 24 nov 2026).
+  const f=caja.getBoundingClientRect(),h=senasEl('senas-hud').getBoundingClientRect();
+  if(!senasEl('senas-hud').hidden&&f.right>h.left&&f.left<h.right&&f.bottom>h.top-8)
+    caja.style.maxHeight=Math.max(120,Math.floor(h.top-8-f.top))+'px';
 }
 
 // ── Carbonito ─────────────────────────────────────────────────────
@@ -3001,6 +3059,8 @@ function senasSinMano(){
 function senasActivar(on){
   senasModo=!!on;
   document.body.dataset.senas=senasModo?'si':'no';
+  // En un teléfono en vertical, entrar o salir del modo señas reanuda o pausa la app.
+  if(typeof aplicarVertical==='function')aplicarVertical();
   senasEl('senas-hud').hidden=!senasModo;
   senasUltimo='';senasLetraUlt='';
   if(!senasModo){
@@ -3188,9 +3248,11 @@ function initMediaPipe(){
   videoElement.muted=true; videoElement.autoplay=true;
   videoElement.style.display='none';
   document.body.appendChild(videoElement);
-  mpHands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
+  // Versión FIJA: sin ella el CDN sirve «la última» y un cambio suyo podía romper o mover la detección.
+  mpHands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${f}`});
   // Mismas opciones que la página de regrabar (OPCIONES_MANOS en js/pinchdraw-senas.js).
-  const opMano=(typeof PINCHDRAW_SENAS!=='undefined')?PINCHDRAW_SENAS.OPCIONES_MANOS:{maxNumHands:1,minDetectionConfidence:0.75,minTrackingConfidence:0.6};
+  // En el celular, umbral de detección más bajo (ver opcionesManos en el módulo).
+  const opMano=(typeof PINCHDRAW_SENAS!=='undefined')?PINCHDRAW_SENAS.opcionesManos():{maxNumHands:1,minDetectionConfidence:0.75,minTrackingConfidence:0.6};
   mpHands.setOptions(Object.assign({},opMano,{modelComplexity:perf.complejidad}));
   mpHands.onResults(r=>{handsData=r.multiHandLandmarks||[];handsInfo=r.multiHandedness||[];handsSeq++;});
 }
@@ -6526,8 +6588,14 @@ function pausarApp(pausar){
   if(!pausar) medirZonas();   // al volver, las alturas se remiden
 }
 
+// En vertical se pausa todo MENOS el modo señas, que funciona igual de pie.
+function aplicarVertical(){ if(CONSULTA_VERTICAL) pausarApp(CONSULTA_VERTICAL.matches && !senasModo); }
+document.getElementById('girar-senas').addEventListener('click',()=>{
+  try{ localStorage.setItem(MODO_KEY,'senas'); }catch(e){}
+  aplicarModo('pro'); senasActivar(true);
+});
 if(CONSULTA_VERTICAL){
-  const aplicar = () => pausarApp(CONSULTA_VERTICAL.matches);
+  const aplicar = aplicarVertical;
   // addEventListener('change') es lo moderno; addListener es para Safari viejo,
   // que es exactamente el navegador donde esto importa.
   if(CONSULTA_VERTICAL.addEventListener) CONSULTA_VERTICAL.addEventListener('change', aplicar);

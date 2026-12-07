@@ -521,10 +521,39 @@
   // página de regrabar, para que las tomas salgan del mismo detector. (La app
   // puede bajar modelComplexity a 0 si va lenta: ver calidadAdaptativa.)
   const OPCIONES_MANOS = Object.freeze({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.75, minTrackingConfidence: 0.6 });
-  function restriccionesCamara(deviceId) {
-    const video = { width: { ideal: CAMARA.ancho }, height: { ideal: CAMARA.alto } };
+  // ── Celular ──────────────────────────────────────────────────────
+  // En un teléfono se pide menos: 640×480 (el detector de MediaPipe reduce la
+  // imagen igual, así que más píxeles sólo cuestan tiempo de subida y FPS) y la
+  // cámara FRONTAL de forma explícita (algunos teléfonos abren la trasera). El
+  // umbral para ACEPTAR una mano baja a 0,5: con la luz y la cámara de un
+  // teléfono la mano real a menudo no llegaba a 0,75 y no aparecía. Eso sólo
+  // decide si hay mano; los 21 puntos salen del mismo modelo (modelComplexity
+  // igual), así que las señas base se comparan igual.
+  const CAMARA_MOVIL = Object.freeze({ ancho: 640, alto: 480 });
+  const OPCIONES_MANOS_MOVIL = Object.freeze({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+  // nav/ventana se pasan para poder probarlo sin navegador.
+  function esMovil(nav, ventana) {
+    nav = nav || (typeof navigator !== 'undefined' ? navigator : {});
+    ventana = ventana || (typeof window !== 'undefined' ? window : null);
+    if (nav.userAgentData && typeof nav.userAgentData.mobile === 'boolean' && nav.userAgentData.mobile) return true;
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent || '')) return true;
+    // iPad con «versión de escritorio»: táctil y sin ratón, con pantalla de tableta.
+    try {
+      const tactil = ventana && ventana.matchMedia && ventana.matchMedia('(pointer: coarse)').matches && !ventana.matchMedia('(any-pointer: fine)').matches;
+      const lado = ventana && ventana.screen ? Math.min(ventana.screen.width, ventana.screen.height) : Infinity;
+      return !!tactil && lado <= 1024;
+    } catch (e) { return false; }
+  }
+  function opcionesManos(movil) {
+    return (movil === undefined ? esMovil() : movil) ? OPCIONES_MANOS_MOVIL : OPCIONES_MANOS;
+  }
+  function restriccionesCamara(deviceId, movil) {
+    movil = movil === undefined ? esMovil() : movil;
+    const c = movil ? CAMARA_MOVIL : CAMARA;
+    const video = { width: { ideal: c.ancho }, height: { ideal: c.alto } };
     // `exact` en el dispositivo a propósito: sin él el navegador puede devolver otra cámara.
     if (deviceId) video.deviceId = { exact: deviceId };
+    else if (movil) video.facingMode = 'user';
     return video;
   }
 
@@ -713,7 +742,7 @@
     rasgosAngulos, espejoAngulos, REPRESENTACIONES, REPRESENTACION, enRepresentacion,
     crearLector, crearConfirmador, medir, medirInterrogantes, margenEntre, interpretaciones, PESO_PINZA,
     crearGrabadora, resumenTomas, soloCompletas, fusionarTomas, ultimaToma, quitarToma, exportarTomas,
-    CAMARA, restriccionesCamara, OPCIONES_MANOS, encajar, aPantalla, aperturaPulgarIndice, CONEXIONES, REFERENCIAS_PROFESORA,
+    CAMARA, CAMARA_MOVIL, restriccionesCamara, OPCIONES_MANOS, OPCIONES_MANOS_MOVIL, esMovil, opcionesManos, encajar, aPantalla, aperturaPulgarIndice, CONEXIONES, REFERENCIAS_PROFESORA,
     crearAgarre, PINZA_CIERRA, PINZA_ABRE,
     alternativasVisibles,
     AJUSTES: {
