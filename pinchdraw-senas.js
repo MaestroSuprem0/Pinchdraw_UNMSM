@@ -341,6 +341,53 @@
       tomas, aciertoTomas: tomas.filter(t => t.aciertos * 2 > t.cuadros).length / tomas.length
     };
   }
+  /* ───────── Entre sesiones (lo que pasa en vivo) ───────── */
+  // Medido el 6 dic 2026: dentro de una sesión todo daba 100 %, pero las C/O
+  // de un día leídas con las de otro día sólo se leían bien el 15 %. «Cada
+  // toma contra las demás» mide contra tomas del MISMO día (misma luz, misma
+  // postura) y eso no es lo que pasa al usar la app otro día.
+  //
+  // De qué sesión es una toma, por su nombre:
+  //   «C-20261206-200249-3»  página de regrabar  → «20261206-200249»
+  //   «C-1795406675467»      Laboratorio / app   → el día (UTC) de esa marca
+  // Si el nombre no dice nada, la toma es su propia sesión (nunca se mezcla).
+  function sesionDeToma(toma) {
+    const t = String(toma);
+    let m = t.match(/^[^-]+-(\d{8}-\d{6})-\d+$/);
+    if (m) return m[1];
+    m = t.match(/^[^-]+-(\d{12,14})$/);
+    if (m) { const d = new Date(+m[1]); if (!isNaN(d)) return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+    return 'toma:' + t;
+  }
+  // Cada sesión se lee con un lector hecho SÓLO con las otras sesiones, con
+  // «?» como en la app. Cuentan sólo las letras que tienen al menos otra
+  // sesión con la que compararse. Por cuadro y sin suavizar.
+  function medirEntreSesiones(muestras, opciones) {
+    opciones = opciones || {};
+    const nombre = opciones.representacion || REPRESENTACION;
+    const pool = enRepresentacion(muestras, nombre).map(m => Object.assign({}, m, { sesion: sesionDeToma(m.toma) }));
+    const sesionesDe = {};
+    for (const m of pool) (sesionesDe[m.letra] = sesionesDe[m.letra] || new Set()).add(m.sesion);
+    const letras = Object.keys(sesionesDe).filter(l => sesionesDe[l].size >= 2).sort();
+    const porLetra = {}; let n = 0, bien = 0, q = 0;
+    for (const ses of new Set(pool.map(m => m.sesion))) {
+      const prueba = pool.filter(m => m.sesion === ses && letras.includes(m.letra));
+      if (!prueba.length) continue;
+      const resto = pool.filter(m => m.sesion !== ses), tipica = distanciaTipica(resto);
+      for (const s of prueba) {
+        const r = clasificar(s.v, resto, K, nombre);
+        const leyo = tipica && r.dmin > tipica * FACTOR_LEJOS ? '?' : r.ranking[0].letra;
+        const e = porLetra[s.letra] || (porLetra[s.letra] = { n: 0, bien: 0, q: 0, leyo: {} });
+        e.n++; n++; e.leyo[leyo] = (e.leyo[leyo] || 0) + 1;
+        if (leyo === s.letra) { e.bien++; bien++; } else if (leyo === '?') { e.q++; q++; }
+      }
+    }
+    return {
+      letras, sesiones: [...new Set(pool.map(m => m.sesion))].filter(x => !x.startsWith('toma:')).sort(),
+      cuadros: n, acierto: n ? bien / n : null, interrogantes: n ? q / n : null, porLetra
+    };
+  }
+
   function poolsSinToma(pool) {
     const m = new Map();
     for (const t of new Set(pool.map(x => x.toma))) m.set(t, pool.filter(x => x.toma !== t));
@@ -738,7 +785,7 @@
   }
 
   return {
-    vectorizar, espejo, clasificar, distanciaTipica, validarEjemplos, bolitas, BOLITAS,
+    vectorizar, espejo, clasificar, sesionDeToma, medirEntreSesiones, distanciaTipica, validarEjemplos, bolitas, BOLITAS,
     rasgosAngulos, espejoAngulos, REPRESENTACIONES, REPRESENTACION, enRepresentacion,
     crearLector, crearConfirmador, medir, medirInterrogantes, margenEntre, interpretaciones, PESO_PINZA,
     crearGrabadora, resumenTomas, soloCompletas, fusionarTomas, ultimaToma, quitarToma, exportarTomas,
