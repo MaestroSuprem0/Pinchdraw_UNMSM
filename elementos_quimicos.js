@@ -150,7 +150,7 @@ window.PINCHDRAW_ELEMENTOS = [
     nombre:'Fósforo', nombre_en:'Phosphorus', formula:'P',
     smiles:'[P]', peso:'30.974 u', color:'#fb8500', icono:'P',
     descripcion:'No metal que existe en varias formas; el fósforo blanco arde espontáneamente en contacto con el aire.',
-    uso:'Cabezas de cerillas y fertilizantes. En tu cuerpo forma los huesos y dientes, y el ATP que transporta la energía en cada célula.',
+    uso:'La lija de las cajas de fósforos y los fertilizantes. En tu cuerpo forma los huesos y dientes, y el ATP que transporta la energía en cada célula.',
     dato:'La columna vertebral del ADN está hecha de grupos fosfato.'
   },
   {
@@ -178,7 +178,7 @@ window.PINCHDRAW_ELEMENTOS = [
     smiles:'[K]', peso:'39.098 u', color:'#f4a261', icono:'K',
     descripcion:'Metal alcalino blando y muy reactivo. Su símbolo K viene del latín "kalium".',
     uso:'Es uno de los tres nutrientes principales de los fertilizantes (N-P-K). En tu cuerpo regula el latido del corazón y la contracción muscular.',
-    dato:'El plátano es famoso por su potasio, clave para evitar calambres.'
+    dato:'El plátano es famoso por su potasio, pero la papa y los frijoles también tienen mucho.'
   },
   {
     id:'el_ca', simbolo:'Ca', numero_atomico:20, masa_atomica:40.078,
@@ -195,7 +195,7 @@ window.PINCHDRAW_ELEMENTOS = [
     nombre:'Hierro', nombre_en:'Iron', formula:'Fe',
     smiles:'[Fe]', peso:'55.845 u', color:'#9c6644', icono:'Fe',
     descripcion:'Metal de transición, el más usado del planeta. Su símbolo Fe viene del latín "ferrum". Se oxida formando herrumbre.',
-    uso:'Aleado con carbono da el acero: vigas, puertas, herramientas, autos y electrodomésticos de tu casa. En tu sangre, la hemoglobina lleva un átomo de hierro que transporta el oxígeno.',
+    uso:'Aleado con carbono da el acero: vigas, puertas, herramientas, autos y electrodomésticos de tu casa. En tu sangre, cada hemoglobina lleva cuatro átomos de hierro, y cada uno sujeta una molécula de oxígeno.',
     dato:'El núcleo de la Tierra es mayormente hierro, y es lo que genera el campo magnético que nos protege.'
   },
   {
@@ -205,7 +205,7 @@ window.PINCHDRAW_ELEMENTOS = [
     smiles:'[Cu]', peso:'63.546 u', color:'#e07a5f', icono:'Cu',
     descripcion:'Metal rojizo, excelente conductor de electricidad y calor. Su símbolo Cu viene del latín "cuprum".',
     uso:'Todo el cableado eléctrico de tu casa, las tuberías de agua y los circuitos electrónicos. También en monedas y en utensilios de cocina.',
-    dato:'Fue el primer metal trabajado por el ser humano; al mezclarlo con estaño nació la Edad del Bronce.'
+    dato:'Fue uno de los primeros metales que trabajó el ser humano; al mezclarlo con estaño nació la Edad del Bronce.'
   },
   {
     id:'el_zn', simbolo:'Zn', numero_atomico:30, masa_atomica:65.38,
@@ -223,7 +223,7 @@ window.PINCHDRAW_ELEMENTOS = [
     smiles:'[Ag]', peso:'107.868 u', color:'#dee2e6', icono:'Ag',
     descripcion:'Metal precioso blanco y brillante. Es el mejor conductor de electricidad y calor de todos los elementos. Su símbolo viene del latín "argentum".',
     uso:'Joyería, cubiertos y espejos. Sus sales fueron la base de la fotografía analógica, y hoy se usa como antibacteriano en vendajes y en paneles solares.',
-    dato:'Los cubiertos de plata se ennegrecen por reacción con el azufre del aire, no por oxidación.'
+    dato:'Los cubiertos de plata se ponen negros por gases con azufre que hay en el aire, no por el oxígeno.'
   },
   {
     id:'el_au', simbolo:'Au', numero_atomico:79, masa_atomica:196.967,
@@ -232,7 +232,7 @@ window.PINCHDRAW_ELEMENTOS = [
     smiles:'[Au]', peso:'196.967 u', color:'#ffd700', icono:'Au',
     descripcion:'Metal precioso amarillo, muy denso y prácticamente inalterable: no se oxida ni se corroe. Su símbolo Au viene del latín "aurum".',
     uso:'Joyería y reserva de valor. Por no oxidarse y conducir muy bien, recubre los contactos eléctricos de celulares y computadoras. También en odontología.',
-    dato:'Es tan maleable que con un gramo se puede estirar un hilo de más de dos kilómetros.'
+    dato:'Es tan dúctil que con un gramo se puede estirar un hilo de más de dos kilómetros.'
   },
   {
     id:'el_hg', simbolo:'Hg', numero_atomico:80, masa_atomica:200.592,

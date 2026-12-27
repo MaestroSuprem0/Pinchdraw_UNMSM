@@ -544,17 +544,32 @@
     #catalogo-close{position:absolute;top:14px;right:16px;background:none;border:none;color:#555;font-size:18px;cursor:pointer;line-height:1;}
     #catalogo-close:hover{color:#fff;}
     #catalogo-titulo{font-size:18px;font-weight:bold;color:#c77dff;letter-spacing:2px;margin-bottom:4px;}
-    #catalogo-subtitulo{font-size:9px;color:#555;letter-spacing:1px;margin-bottom:14px;line-height:1.5;}
+    #catalogo-subtitulo{font:14px/1.5 system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#c3ccd8;margin-bottom:14px;}
     #catalogo-controls{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-    #catalogo-search{flex:1;min-width:0;background:#090c11;border:1px solid #2b3340;border-radius:6px;color:#eee;padding:8px 10px;font-family:'Courier New',monospace;font-size:10px;outline:none;}
+    #catalogo-search{flex:1;min-width:0;background:#090c11;border:1px solid #2b3340;border-radius:6px;color:#eee;padding:9px 11px;font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;outline:none;}
     #catalogo-search:focus{border-color:#c77dff;}
-    #catalogo-count{font-size:9px;color:#8ecae6;white-space:nowrap;}
+    #catalogo-count{font-size:14px;color:#8ecae6;white-space:nowrap;}
+    #catalogo-indice{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+    .catalogo-chip{font:600 14px/1.2 system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;cursor:pointer;white-space:nowrap;
+      min-height:38px;padding:7px 11px;border-radius:10px;border:1px solid #3d4d63;background:#131a26;color:#dfe7ef;}
+    .catalogo-chip span{color:#a8b6c6;font-weight:400;}
+    .catalogo-chip:hover{border-color:#c77dff;}
+    .catalogo-chip[aria-pressed="true"]{border-color:#c77dff;background:#2b1a3d;color:#f0dcff;}
+    .catalogo-chip[aria-pressed="true"] span{color:#dcc2f0;}
+    .catalogo-chip:focus-visible{outline:3px solid #4a9eff;outline-offset:2px;}
+    .catalogo-seccion{grid-column:1/-1;margin:14px 0 0;font:700 17px/1.4 system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#f0dcff;}
+    .catalogo-seccion:first-child{margin-top:0;}
+    /* En una pantalla baja, el índice en una sola fila que se desliza. */
+    @media (max-height: 520px), (max-width: 600px){
+      #catalogo-indice{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;}
+      .catalogo-chip{min-height:44px;flex:none;}
+    }
     #catalogo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}
     /* content-visibility: el navegador se salta el render de las tarjetas que
        están fuera de la vista. Con cientos de fichas evita el tirón al abrir
        el catálogo y al hacer scroll. contain-intrinsic-size reserva el alto
        aproximado para que la barra de scroll no salte. */
-    .catalogo-item{background:#131a26;border:1px solid #2b3a4d;border-radius:8px;padding:10px;cursor:pointer;transition:all 0.15s;text-align:left;content-visibility:auto;contain-intrinsic-size:auto 190px;}
+    .catalogo-item{display:flex;flex-direction:column;justify-content:flex-start;background:#131a26;border:1px solid #2b3a4d;border-radius:8px;padding:10px;cursor:pointer;transition:all 0.15s;text-align:left;content-visibility:auto;contain-intrinsic-size:auto 190px;}
     .catalogo-item:hover{border-color:#c77dff;background:rgba(157,78,221,0.08);}
     .catalogo-item-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
     .catalogo-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
@@ -1023,7 +1038,7 @@
     /* ── MODAL DE SIMULACIÓN DE REACCIÓN ─────────────────────── */
     #reaccion-modal{position:fixed;inset:0;background:rgba(0,0,6,0.92);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:210;transition:opacity 0.25s;}
     #reaccion-modal.hidden{opacity:0;pointer-events:none;}
-    #reaccion-card{background:#0b0e14;border:1px solid #2a2010;border-radius:16px;padding:20px 24px;max-width:640px;width:94%;max-height:92vh;overflow-y:auto;position:relative;font-family:'Courier New',monospace;color:#ccc;box-shadow:0 0 80px rgba(0,0,0,0.9);}
+    #reaccion-card{background:#0b0e14;border:1px solid #2a2010;border-radius:16px;padding:20px 24px;max-width:860px;width:94%;max-height:92vh;overflow-y:auto;position:relative;font-family:'Courier New',monospace;color:#ccc;box-shadow:0 0 80px rgba(0,0,0,0.9);}
     #reaccion-close{position:absolute;top:14px;right:16px;background:none;border:none;color:#555;font-size:18px;cursor:pointer;line-height:1;}
     #reaccion-close:hover{color:#fff;}
     #reaccion-titulo{font-size:18px;font-weight:bold;color:#ff9f1c;letter-spacing:2px;margin-bottom:4px;}
@@ -1053,6 +1068,70 @@
     .reaccion-producto-formula{font-size:10px;color:#06d6a0;margin-top:2px;}
     .reaccion-producto-warn{font-size:8px;color:#ffbe0b;margin-top:4px;}
     #reaccion-alt-toggle{font-size:9px;color:#444;letter-spacing:1px;margin-top:10px;cursor:pointer;text-decoration:underline;display:none;}
+
+    /* ── REACCIONES ESCOLARES: la lente y la cuenta ──────────────
+       Oscuro en los dos modos, como el resto de esta tarjeta. La lente es
+       clara a propósito: es la de la titulación de Quimera Labs. */
+    #reacciones-escolares{font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+    .re-familias{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:18px;}
+    .re-familia>span{display:block;font-size:14px;color:#a8b6c6;margin-bottom:5px;}
+    .re-familia>div{display:flex;flex-wrap:wrap;gap:6px;}
+    .re-chip,.re-boton,.re-mas{font:600 14px/1.2 system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;cursor:pointer;
+      min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #3d4d63;background:#131a26;color:#dfe7ef;}
+    .re-chip:hover,.re-boton:hover:not(:disabled),.re-mas:hover:not(:disabled){border-color:#ffb84d;}
+    .re-chip[aria-pressed="true"]{border-color:#ffb84d;background:#33240c;color:#ffd9a0;}
+    .re-chip:focus-visible,.re-boton:focus-visible,.re-mas:focus-visible{outline:3px solid #4a9eff;outline-offset:2px;}
+    .re-boton.principal{background:#ff9f1c;border-color:#ff9f1c;color:#1a1000;}
+    .re-boton:disabled,.re-mas:disabled{opacity:.45;cursor:not-allowed;}
+    .re-cuerpo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start;}
+    /* position: hay una regla `canvas` global, pensada para el lienzo de dibujo. */
+    canvas.re-lente{position:static;display:block;width:100%;height:auto;max-width:340px;aspect-ratio:1;margin:0 auto;}
+    .re-leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:#dfe7ef;}
+    .re-leyenda span{display:inline-flex;align-items:center;gap:6px;}
+    .re-leyenda svg{width:34px;height:34px;background:#edf3f7;border-radius:7px;flex:none;}
+    .re-escala{margin:8px 0 0;font-size:14px;line-height:1.5;color:#a8b6c6;}
+    .re-titulo{margin:0 0 4px;font-size:20px;color:#ffffff;}
+    .re-ecuacion{font:600 19px/1.4 'Courier New',monospace;color:#ffd9a0;margin-bottom:12px;}
+    .re-cantidades{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+    .re-paso{display:flex;align-items:center;gap:8px;font-size:15px;color:#dfe7ef;}
+    .re-paso>span{flex:1;min-width:0;}
+    .re-paso output{min-width:2ch;text-align:center;font:700 18px 'Courier New',monospace;color:#ffffff;}
+    .re-mas{min-width:40px;font-size:18px;padding:4px 10px;}
+    .re-botones{display:flex;flex-wrap:wrap;gap:8px;}
+    .re-estado{min-height:3em;margin:10px 0;font-size:15px;line-height:1.5;color:#9fd0ff;}
+    .re-tabla{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;color:#dfe7ef;}
+    .re-tabla th,.re-tabla td{padding:6px;text-align:right;border-bottom:1px solid #2b3a4d;}
+    .re-tabla th{font-weight:600;color:#ffffff;}
+    .re-tabla th.sale{color:#7fe3c4;}
+    .re-tabla tr>th:first-child{text-align:left;font-weight:400;color:#a8b6c6;}
+    .re-tabla tr.total td{font-weight:700;color:#ffffff;border-top:2px solid #6d7c90;border-bottom:0;}
+    .re-tabla tr.total th{border-top:2px solid #6d7c90;border-bottom:0;}
+    .re-limite{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+    .re-limite>div{border:1px solid #3d4d63;border-radius:10px;padding:9px 11px;}
+    .re-limite>div.exceso{border-color:#e0609c;}
+    .re-limite span{display:block;font-size:14px;line-height:1.35;color:#a8b6c6;margin-bottom:3px;}
+    .re-limite b{font-size:16px;color:#ffffff;}
+    .re-limite .exceso b{color:#ff9cc7;}
+    .re-atomos,.re-texto{margin-top:18px;background:#131a26;border-radius:10px;padding:14px 16px;}
+    .re-atomos{overflow-x:auto;}
+    .re-atomos h4,.re-texto h4{margin:0 0 8px;font-size:16px;color:#ffffff;}
+    .re-atomos p,.re-texto p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#dfe7ef;max-width:75ch;}
+    .re-texto h4+p{margin-top:0;}
+    .re-texto .re-ojo{color:#ffd27a;}
+    .re-texto .re-nota{font-size:14px;color:#a8b6c6;}
+    #reaccion-avanzada{margin-top:18px;border-top:1px solid #2b3a4d;padding-top:14px;}
+    #reaccion-avanzada>summary{cursor:pointer;font-size:14px;color:#c9d4e0;margin-bottom:12px;}
+    .gr-ver{margin-top:8px;min-height:40px;padding:8px 12px;border-radius:8px;cursor:pointer;border:1px solid #ffb84d;background:#33240c;
+      color:#ffd9a0;font:600 14px system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+    .gr-ver:focus-visible{outline:3px solid #4a9eff;outline-offset:2px;}
+    #btn-ver-reaccion{width:100%;margin-top:10px;}
+    #btn-ver-reaccion[hidden]{display:none;}
+    @media (max-width: 720px){
+      .re-cuerpo{grid-template-columns:minmax(0,1fr);}
+      canvas.re-lente{max-width:min(300px,70vh);}
+      .re-chip,.re-boton,.re-mas,.gr-ver{min-height:44px;}
+      .re-mas{min-width:44px;}
+    }
 
     /* ── VISOR 3D REACCIÓN ─────────────────────────────── */
     #rx-3d-section{margin-top:16px;border:1px solid #2a2010;border-radius:12px;overflow:hidden;display:none;}
@@ -1120,7 +1199,7 @@
        Ningún panel puede ser más ancho que la ventana. */
     @media (max-width: 1024px){
       #catalogo-card{max-width:min(760px, calc(100vw - 24px));}
-      #reaccion-card{max-width:min(640px, calc(100vw - 24px));}
+      #reaccion-card{max-width:min(860px, calc(100vw - 24px));}
       #mol-card     {max-width:min(560px, calc(100vw - 24px));}
       #historial-panel{width:min(315px, 100vw);}
       #guia-panel     {width:min(390px, 100vw);}
@@ -1349,8 +1428,8 @@
     <button id="btn-exterior" type="button"
             title="Alto contraste para ver la pantalla con luz de día">☀ EXTERIOR</button>
     <div id="branding">
-      <div id="title">Proyecto Quimica</div>
-      <div id="subtitle">Analisis molecular SFS</div>
+      <div id="title">Proyecto Química</div>
+      <div id="subtitle">Análisis molecular SFS</div>
     </div>
   </div>
   <div id="status-cluster">
@@ -1360,7 +1439,7 @@
   </div>
 </div>
 
-<div id="reactivos-panel">
+<div id="reactivos-panel" class="solo-pro">
   <div class="reactivo-chip" id="chip-reactivo-1">R1: —</div>
   <div class="reactivo-chip" id="chip-reactivo-2">R2: —</div>
 </div>
@@ -1564,12 +1643,13 @@
     <button id="catalogo-close">✕</button>
     <div id="catalogo-titulo">⚛ CATÁLOGO VISUAL DE COMPUESTOS</div>
     <div id="catalogo-subtitulo">
-      Incluye las moléculas ambientales del dataset. Busca por nombre, fórmula, SMILES o forma de trazo.
+      Primero, lo que ves todos los días. Usa el índice para ir a una familia, o busca por nombre o fórmula.
     </div>
     <div id="catalogo-controls">
-      <input id="catalogo-search" type="search" placeholder="Buscar molécula, fórmula, SMILES o trazo..." autocomplete="off"/>
+      <input id="catalogo-search" type="search" placeholder="Busca por nombre, fórmula o uso…" aria-label="Buscar en el catálogo" autocomplete="off"/>
       <span id="catalogo-count">0 moléculas</span>
     </div>
+    <nav id="catalogo-indice" aria-label="Índice del catálogo"></nav>
     <div id="catalogo-grid"></div>
   </div>
 </div>
@@ -1727,7 +1807,9 @@
     </div>
     <div id="mol-alts-row"><span id="mol-alts-label">¿OTRA?</span></div>
 
-    <div id="reaccion-pick-row">
+    <!-- Sólo sale si esta molécula es reactivo de alguna reacción escolar. -->
+    <button type="button" class="gr-ver" id="btn-ver-reaccion" hidden></button>
+    <div id="reaccion-pick-row" class="solo-pro">
       <button class="reaccion-pick-btn" id="btn-set-r1">⚗ Usar como Reactivo 1</button>
       <button class="reaccion-pick-btn" id="btn-set-r2">⚗ Usar como Reactivo 2</button>
     </div>
@@ -1738,8 +1820,15 @@
 
 <div id="reaccion-modal" class="hidden">
   <div id="reaccion-card">
-    <button id="reaccion-close">✕</button>
-    <div id="reaccion-titulo">🧪 SIMULACIÓN DE REACCIÓN</div>
+    <button id="reaccion-close" aria-label="Cerrar">✕</button>
+    <div id="reaccion-titulo">🧪 REACCIONES POR DENTRO</div>
+
+    <!-- Lo escolar: lo pinta js/pinchdraw-reacciones.js -->
+    <div id="reacciones-escolares"></div>
+
+    <!-- El simulador por SMILES de siempre, para quien sabe química. -->
+    <details id="reaccion-avanzada" class="solo-pro">
+    <summary>Simulador por SMILES (química orgánica: ésteres y alcoholes)</summary>
     <div id="reaccion-subtitulo">RDKit · ReactionFromSmarts + RunReactants</div>
 
     <div class="reaccion-input-row">
@@ -1794,16 +1883,20 @@
         </div>
       </div>
     </div>
+    </details>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"></script>
-<script src="molecules_250.js?v=be9108ee10"></script>
+<script src="molecules_250.js?v=134a9fff11"></script>
 <!-- Límites legales y estatus regulatorio. Generado por
      herramientas/generar_normativa.js desde datos/*.json. -->
 <script src="normativa.js?v=642dda9591"></script>
-<script src="elementos_quimicos.js?v=ee39e256ab"></script>
+<script src="catalogo_indice.js?v=54d6db4d57"></script>
+<script src="elementos_quimicos.js?v=9393043ad4"></script>
+<script src="reacciones_escolares.js?v=a7ca26a4a6"></script>
+<script src="pinchdraw-reacciones.js?v=b43aed3dbe"></script>
 <script src="pinchdraw-trazos.js?v=d2af85020e"></script>
 <script src="pinchdraw-senas.js?v=ed3ba09f2e"></script>
 <script src="explosive-motor-quimico.js?v=619af6f27c"></script>
@@ -3327,31 +3420,40 @@ const TRAZOS = window.PINCHDRAW_TRAZOS;
 
 const DB=[
   {id:'benzeno',nombre:'Benceno',nombre_en:'benzene',formula:'C₆H₆',smiles:'c1ccccc1',peso:'78.11 g/mol',tipo:'Hidrocarburo aromático',descripcion:'Anillo hexagonal con 6 carbonos y electrones π deslocalizados. Molécula aromática fundamental. Cumple la Regla de Hückel (4n+2, n=1). Descubierto por Faraday en 1825.',color:'#3a86ff',icono:'⬡'},
-  {id:'ciclopentano',nombre:'Ciclopentano',nombre_en:'cyclopentane',formula:'C₅H₁₀',smiles:'C1CCCC1',peso:'70.13 g/mol',tipo:'Cicloalcano',descripcion:'Anillo de 5 carbonos saturado. Conf. envelope. Presente en esteroides y terpenos. Tensión angular menor que el ciclobutano (ángulo ≈ 108°).',color:'#06d6a0',icono:'⬠'},
-  {id:'ciclopropano',nombre:'Ciclopropano',nombre_en:'cyclopropane',formula:'C₃H₆',smiles:'C1CC1',peso:'42.08 g/mol',tipo:'Cicloalcano',descripcion:'3 carbonos en anillo. Ángulo de enlace ≈ 60° (enorme tensión de Baeyer). Muy reactivo. Sus orbitales solapan lateralmente (banana bonds).',color:'#ff9f1c',icono:'▲'},
-  {id:'agua',nombre:'Agua',nombre_en:'water',formula:'H₂O',smiles:'O',peso:'18.02 g/mol',tipo:'Óxido de hidrógeno',descripcion:'Molécula angular: ángulo H-O-H ≈ 104.5°. Dipolo permanente. Solvente universal. Alta capacidad calorífica. Esencial para toda vida conocida.',color:'#48cae4',icono:'💧'},
-  {id:'amoniaco',nombre:'Amoniaco',nombre_en:'ammonia',formula:'NH₃',smiles:'N',peso:'17.03 g/mol',tipo:'Hidruro de nitrógeno',descripcion:'Geometría piramidal trigonal. Par de e⁻ libres en N (base de Lewis). Proceso Haber-Bosch. Fundamental en fertilizantes nitrogenados.',color:'#9d4edd',icono:'🔺'},
-  {id:'co2',nombre:'Dióxido de Carbono',nombre_en:'carbon dioxide',formula:'CO₂',smiles:'O=C=O',peso:'44.01 g/mol',tipo:'Óxido de carbono',descripcion:'Molécula lineal: ángulo O=C=O = 180°. Dos dobles enlaces. Apolar. Gas de efecto invernadero. Producto de la respiración y combustión.',color:'#ef233c',icono:'↔'},
-  {id:'metano',nombre:'Metano',nombre_en:'methane',formula:'CH₄',smiles:'C',peso:'16.04 g/mol',tipo:'Alcano',descripcion:'Hidrocarburo más simple. Geometría tetraédrica (109.5°). Principal componente del gas natural. 25× más potente que el CO₂ como gas de efecto invernadero.',color:'#fb8500',icono:'✳'},
-  {id:'hidrogeno',nombre:'Hidrógeno',nombre_en:'hydrogen',formula:'H₂',smiles:'[H][H]',peso:'2.02 g/mol',tipo:'Molécula diatómica',descripcion:'Molécula diatómica ligera. Participa en reacciones de hidrogenación y combustión; en química industrial es clave para amoniaco y combustibles.',color:'#e9ecef',icono:'H'},
-  {id:'oxigeno',nombre:'Oxígeno',nombre_en:'oxygen',formula:'O₂',smiles:'O=O',peso:'32.00 g/mol',tipo:'Molécula diatómica',descripcion:'Oxidante fundamental. Permite combustión y respiración; en reacciones orgánicas aparece como agente de oxidación o reactivo ambiental.',color:'#ef476f',icono:'O₂'},
-  {id:'nitrogeno',nombre:'Nitrógeno',nombre_en:'nitrogen',formula:'N₂',smiles:'N#N',peso:'28.01 g/mol',tipo:'Molécula diatómica',descripcion:'Gas mayoritario del aire. Su triple enlace lo vuelve muy estable; se activa industrialmente en el proceso Haber-Bosch.',color:'#7b2cbf',icono:'N₂'},
+  {id:'ciclopentano',nombre:'Ciclopentano',nombre_en:'cyclopentane',formula:'C₅H₁₀',smiles:'C1CCCC1',peso:'70.13 g/mol',tipo:'Cicloalcano',descripcion:'Anillo de 5 carbonos saturado. Conf. envelope. Presente en esteroides y terpenos. Tensión angular menor que el ciclobutano (ángulo ≈ 108°).',uso:'Se usa para inflar la espuma aislante de muchas refrigeradoras, en lugar de los gases que dañaban la capa de ozono.',color:'#06d6a0',icono:'⬠'},
+  {id:'ciclopropano',nombre:'Ciclopropano',nombre_en:'cyclopropane',formula:'C₃H₆',smiles:'C1CC1',peso:'42.08 g/mol',tipo:'Cicloalcano',descripcion:'3 carbonos en anillo. Ángulo de enlace ≈ 60° (enorme tensión de Baeyer). Muy reactivo. Sus orbitales solapan lateralmente (banana bonds).',uso:'Se usó como anestésico en los hospitales, hasta que se abandonó porque arde y explota con facilidad.',color:'#ff9f1c',icono:'▲'},
+  {id:'agua',nombre:'Agua',nombre_en:'water',formula:'H₂O',smiles:'O',peso:'18.02 g/mol',tipo:'Óxido de hidrógeno',descripcion:'Molécula angular: ángulo H-O-H ≈ 104.5°. Dipolo permanente. Solvente universal. Alta capacidad calorífica. Esencial para toda vida conocida.',uso:'La bebes, te lavas con ella y es más de la mitad de tu cuerpo. Disuelve tantas cosas que la sangre, la savia y el mar son agua con sustancias disueltas.',color:'#48cae4',icono:'💧'},
+  {id:'amoniaco',nombre:'Amoniaco',nombre_en:'ammonia',formula:'NH₃',smiles:'N',peso:'17.03 g/mol',tipo:'Hidruro de nitrógeno',descripcion:'Geometría piramidal trigonal. Par de e⁻ libres en N (base de Lewis). Proceso Haber-Bosch. Fundamental en fertilizantes nitrogenados.',uso:'Tiene un olor muy fuerte. Casi todo se usa para fabricar fertilizantes, y disuelto en agua está en algunos limpiadores de vidrios. Nunca se mezcla con lejía: forma gases venenosos.',color:'#9d4edd',icono:'🔺'},
+  {id:'co2',nombre:'Dióxido de Carbono',nombre_en:'carbon dioxide',formula:'CO₂',smiles:'O=C=O',peso:'44.01 g/mol',tipo:'Óxido de carbono',descripcion:'Molécula lineal: ángulo O=C=O = 180°. Dos dobles enlaces. Apolar. Gas de efecto invernadero. Producto de la respiración y combustión.',uso:'Lo botas al respirar, las plantas lo toman para crecer y es el gas de las burbujas de las gaseosas. Su aumento en el aire está calentando el planeta.',color:'#ef233c',icono:'↔'},
+  {id:'metano',nombre:'Metano',nombre_en:'methane',formula:'CH₄',smiles:'C',peso:'16.04 g/mol',tipo:'Alcano',descripcion:'Hidrocarburo más simple. Geometría tetraédrica (109.5°). Principal componente del gas natural. En 100 años, un kilo de metano calienta el planeta unas 28 veces más que uno de CO₂.',uso:'Es casi todo el gas natural de las cocinas. También lo sueltan las vacas al digerir, los pantanos y los basurales.',color:'#fb8500',icono:'✳'},
+  {id:'hidrogeno',nombre:'Hidrógeno',nombre_en:'hydrogen',formula:'H₂',smiles:'[H][H]',peso:'2.02 g/mol',tipo:'Molécula diatómica',descripcion:'Molécula diatómica ligera. Participa en reacciones de hidrogenación y combustión; en química industrial es clave para amoniaco y combustibles.',uso:'Se usa sobre todo en refinerías y para fabricar fertilizantes. También mueve algunos cohetes, buses y autos: al quemarse sólo forma agua.',color:'#e9ecef',icono:'H'},
+  {id:'oxigeno',nombre:'Oxígeno',nombre_en:'oxygen',formula:'O₂',smiles:'O=O',peso:'32.00 g/mol',tipo:'Molécula diatómica',descripcion:'Oxidante fundamental. Permite combustión y respiración; en reacciones orgánicas aparece como agente de oxidación o reactivo ambiental.',uso:'Es una quinta parte del aire. Tu cuerpo lo usa para sacar energía de la comida, y sin él no podría arder una vela ni una cocina.',color:'#ef476f',icono:'O₂'},
+  {id:'nitrogeno',nombre:'Nitrógeno',nombre_en:'nitrogen',formula:'N₂',smiles:'N#N',peso:'28.01 g/mol',tipo:'Molécula diatómica',descripcion:'Gas mayoritario del aire. Su triple enlace lo vuelve muy estable; se activa industrialmente en el proceso Haber-Bosch.',uso:'Es casi cuatro quintas partes del aire. Se mete en las bolsas de papas fritas para que no se pongan rancias, y líquido, a −196 °C, congela alimentos.',color:'#7b2cbf',icono:'N₂'},
   {id:'metanol',nombre:'Metanol',nombre_en:'methanol',formula:'CH₄O',smiles:'CO',peso:'32.04 g/mol',tipo:'Alcohol',descripcion:'Alcohol más simple. Es polar, inflamable y tóxico; sirve para explicar grupos hidroxilo y oxidación de alcoholes.',color:'#80ed99',icono:'MeOH'},
   {id:'etanol',nombre:'Etanol',nombre_en:'ethanol',formula:'C₂H₆O',smiles:'CCO',peso:'46.07 g/mol',tipo:'Alcohol',descripcion:'Alcohol primario presente en bebidas alcohólicas y laboratorio. Puede oxidarse y reaccionar con ácidos carboxílicos para formar ésteres.',color:'#57cc99',icono:'EtOH'},
-  {id:'propanol',nombre:'1-Propanol',nombre_en:'1-propanol',formula:'C₃H₈O',smiles:'CCCO',peso:'60.10 g/mol',tipo:'Alcohol primario',descripcion:'Alcohol primario de tres carbonos. Es útil para comparar tamaño de cadena, polaridad y oxidación frente a alcoholes más pequeños.',color:'#38a3a5',icono:'PrOH'},
+  {id:'propanol',nombre:'1-Propanol',nombre_en:'1-propanol',formula:'C₃H₈O',smiles:'CCCO',peso:'60.10 g/mol',tipo:'Alcohol primario',descripcion:'Alcohol primario de tres carbonos. Es útil para comparar tamaño de cadena, polaridad y oxidación frente a alcoholes más pequeños.',uso:'Disolvente de tintas y cosméticos, y uno de los alcoholes que llevan algunos desinfectantes de manos.',color:'#38a3a5',icono:'PrOH'},
   {id:'acido_acetico',nombre:'Ácido acético',nombre_en:'acetic acid',formula:'C₂H₄O₂',smiles:'CC(=O)O',peso:'60.05 g/mol',tipo:'Ácido carboxílico',descripcion:'Principal ácido del vinagre. Reacciona con alcoholes en esterificación de Fischer para formar acetatos.',color:'#ff595e',icono:'AcOH'},
   {id:'acido_formico',nombre:'Ácido fórmico',nombre_en:'formic acid',formula:'CH₂O₂',smiles:'C(=O)O',peso:'46.03 g/mol',tipo:'Ácido carboxílico',descripcion:'Ácido carboxílico más simple. Permite mostrar acidez, carbonilo y reacciones de esterificación.',color:'#ff6b6b',icono:'HCOOH'},
   {id:'acetona',nombre:'Acetona',nombre_en:'acetone',formula:'C₃H₆O',smiles:'CC(=O)C',peso:'58.08 g/mol',tipo:'Cetona',descripcion:'Cetona pequeña y solvente común. Su carbonilo ayuda a explicar polaridad y reactividad de aldehídos/cetonas.',color:'#f15bb5',icono:'C=O'},
   {id:'acetaldehido',nombre:'Acetaldehído',nombre_en:'acetaldehyde',formula:'C₂H₄O',smiles:'CC=O',peso:'44.05 g/mol',tipo:'Aldehído',descripcion:'Aldehído derivado de la oxidación parcial del etanol. Sirve para explicar etapas de oxidación de alcoholes primarios.',color:'#ff70a6',icono:'CHO'},
   {id:'acetato_etilo',nombre:'Acetato de etilo',nombre_en:'ethyl acetate',formula:'C₄H₈O₂',smiles:'CCOC(C)=O',peso:'88.11 g/mol',tipo:'Éster',descripcion:'Éster con olor frutal. Producto típico de ácido acético + etanol; buen ejemplo para la simulación de esterificación.',color:'#ffd166',icono:'Éster'},
-  {id:'eteno',nombre:'Eteno',nombre_en:'ethylene',formula:'C₂H₄',smiles:'C=C',peso:'28.05 g/mol',tipo:'Alqueno',descripcion:'Alqueno más simple. El doble enlace permite discutir adición, hidrogenación y polimerización.',color:'#4cc9f0',icono:'C=C'},
-  {id:'etino',nombre:'Etino',nombre_en:'acetylene',formula:'C₂H₂',smiles:'C#C',peso:'26.04 g/mol',tipo:'Alquino',descripcion:'Alquino pequeño con triple enlace. Útil para comparar saturación, geometría lineal y reactividad.',color:'#4895ef',icono:'C≡C'},
-  {id:'propano',nombre:'Propano',nombre_en:'propane',formula:'C₃H₈',smiles:'CCC',peso:'44.10 g/mol',tipo:'Alcano',descripcion:'Alcano usado como combustible. Es buen reactivo visual para combustión y comparación con metano.',color:'#f77f00',icono:'C₃'},
-  {id:'cloruro_hidrogeno',nombre:'Cloruro de hidrógeno',nombre_en:'hydrogen chloride',formula:'HCl',smiles:'Cl',peso:'36.46 g/mol',tipo:'Ácido mineral',descripcion:'En agua forma ácido clorhídrico. Se usa para ilustrar neutralización ácido-base con hidróxidos.',color:'#bde0fe',icono:'HCl'},
-  {id:'hidroxido_sodio',nombre:'Hidróxido de sodio',nombre_en:'sodium hydroxide',formula:'NaOH',smiles:'[Na+].[OH-]',peso:'40.00 g/mol',tipo:'Base fuerte',descripcion:'Base fuerte usada en neutralización y saponificación. En solución aporta iones hidróxido.',color:'#90dbf4',icono:'NaOH'},
-  {id:'cloruro_sodio',nombre:'Cloruro de sodio',nombre_en:'sodium chloride',formula:'NaCl',smiles:'[Na+].[Cl-]',peso:'58.44 g/mol',tipo:'Sal iónica',descripcion:'Sal común. Producto de neutralización entre ácido clorhídrico e hidróxido de sodio.',color:'#caf0f8',icono:'NaCl'},
-  {id:'glucosa',nombre:'Glucosa',nombre_en:'glucose',formula:'C₆H₁₂O₆',smiles:'C(C1C(C(C(C(O1)O)O)O)O)O',peso:'180.16 g/mol',tipo:'Carbohidrato',descripcion:'Monosacárido esencial. Permite relacionar química orgánica, bioquímica y energía metabólica.',color:'#f9c74f',icono:'Glu'},
+  {id:'eteno',nombre:'Eteno',nombre_en:'ethylene',formula:'C₂H₄',smiles:'C=C',peso:'28.05 g/mol',tipo:'Alqueno',descripcion:'Alqueno más simple. El doble enlace permite discutir adición, hidrogenación y polimerización.',uso:'Es el gas que hace madurar la fruta: por eso un plátano maduro apura a los que tiene al lado. De él sale el polietileno, el plástico de las bolsas.',color:'#4cc9f0',icono:'C=C'},
+  {id:'etino',nombre:'Etino',nombre_en:'acetylene',formula:'C₂H₂',smiles:'C#C',peso:'26.04 g/mol',tipo:'Alquino',descripcion:'Alquino pequeño con triple enlace. Útil para comparar saturación, geometría lineal y reactividad.',uso:'Es el acetileno. Al quemarse con oxígeno da una llama de unos 3000 °C, con la que se corta y se suelda metal.',color:'#4895ef',icono:'C≡C'},
+  {id:'propano',nombre:'Propano',nombre_en:'propane',formula:'C₃H₈',smiles:'CCC',peso:'44.10 g/mol',tipo:'Alcano',descripcion:'Alcano usado como combustible. Es buen reactivo visual para combustión y comparación con metano.',uso:'Va mezclado con butano en el balón de gas de la cocina. A presión se vuelve líquido, y por eso cabe tanto en un balón.',color:'#f77f00',icono:'C₃'},
+  {id:'cloruro_hidrogeno',nombre:'Cloruro de hidrógeno',nombre_en:'hydrogen chloride',formula:'HCl',smiles:'Cl',peso:'36.46 g/mol',tipo:'Ácido mineral',descripcion:'En agua forma ácido clorhídrico. Se usa para ilustrar neutralización ácido-base con hidróxidos.',uso:'Disuelto en agua es el ácido clorhídrico: tu estómago lo fabrica para digerir. En la ferretería se vende como ácido muriático para quitar el sarro, y quema la piel.',color:'#bde0fe',icono:'HCl'},
+  {id:'hidroxido_sodio',nombre:'Hidróxido de sodio',nombre_en:'sodium hydroxide',formula:'NaOH',smiles:'[Na+].[OH-]',peso:'40.00 g/mol',tipo:'Base fuerte',descripcion:'Base fuerte usada en neutralización y saponificación. En solución aporta iones hidróxido.',uso:'Es la soda cáustica de los destapadores de cañerías. Con ella y con grasa se hace el jabón. Quema la piel y los ojos: no se toca.',color:'#90dbf4',icono:'NaOH'},
+  {id:'cloruro_sodio',nombre:'Cloruro de sodio',nombre_en:'sodium chloride',formula:'NaCl',smiles:'[Na+].[Cl-]',peso:'58.44 g/mol',tipo:'Sal iónica',descripcion:'Sal común. Producto de neutralización entre ácido clorhídrico e hidróxido de sodio.',uso:'Es la sal de la cocina y la que hace salado el mar. Tu cuerpo la necesita para que funcionen los nervios, aunque en exceso sube la presión.',color:'#caf0f8',icono:'NaCl'},
+  {id:'glucosa',nombre:'Glucosa',nombre_en:'glucose',formula:'C₆H₁₂O₆',smiles:'C(C1C(C(C(C(O1)O)O)O)O)O',peso:'180.16 g/mol',tipo:'Carbohidrato',descripcion:'Monosacárido esencial. Permite relacionar química orgánica, bioquímica y energía metabólica.',uso:'Es el azúcar que llevan tu sangre y las uvas, y el combustible principal del cerebro. Las plantas la fabrican con luz, agua y dióxido de carbono.',color:'#f9c74f',icono:'Glu'},
   {id:'aspirina',nombre:'Aspirina',nombre_en:'aspirin',formula:'C₉H₈O₄',smiles:'CC(=O)Oc1ccccc1C(=O)O',peso:'180.16 g/mol',tipo:'Fármaco orgánico',descripcion:'Ácido acetilsalicílico. Contiene anillo aromático, éster y ácido carboxílico; buen ejemplo de grupos funcionales múltiples.',color:'#adb5bd',icono:'ASA'},
+  {id:'monoxido_carbono',nombre:'Monóxido de carbono',nombre_en:'carbon monoxide',formula:'CO',smiles:'[C-]#[O+]',peso:'28.01 g/mol',tipo:'Óxido de carbono',descripcion:'Molécula de dos átomos con triple enlace. Se une a la hemoglobina unas 200 veces mejor que el oxígeno.',uso:'Gas sin color ni olor que sale cuando algo se quema con poco aire: braseros, motores, estufas. Es muy venenoso, porque ocupa el lugar del oxígeno en la sangre.',color:'#8d99ae',icono:'CO'},
+  {id:'ozono',nombre:'Ozono',nombre_en:'ozone',formula:'O₃',smiles:'[O-][O+]=O',peso:'48.00 g/mol',tipo:'Forma del oxígeno',descripcion:'Tres átomos de oxígeno en ángulo (≈ 117°). Es oxígeno, pero mucho más reactivo que el que respiras.',uso:'Muy arriba en la atmósfera forma la capa que frena los rayos ultravioleta del sol. Cerca del suelo es contaminación e irrita los pulmones. También se usa para desinfectar agua.',color:'#48bfe3',icono:'O₃'},
+  {id:'agua_oxigenada',nombre:'Agua oxigenada',nombre_en:'hydrogen peroxide',formula:'H₂O₂',smiles:'OO',peso:'34.01 g/mol',tipo:'Peróxido',descripcion:'Parecida al agua, pero con un oxígeno más. El enlace entre los dos oxígenos es débil y se rompe con facilidad.',uso:'Es la del botiquín, disuelta en agua al 3 %. En una herida burbujea porque se parte en agua y oxígeno. También sirve para blanquear papel y telas.',color:'#90e0ef',icono:'H₂O₂'},
+  {id:'butano',nombre:'Butano',nombre_en:'butane',formula:'C₄H₁₀',smiles:'CCCC',peso:'58.12 g/mol',tipo:'Alcano',descripcion:'Cadena de cuatro carbonos. Hierve cerca de 0 °C, así que con un poco de presión ya es líquido.',uso:'Es el líquido que se ve dentro de un encendedor transparente. También va en el balón de gas de la cocina, mezclado con propano.',color:'#f77f00',icono:'C₄'},
+  {id:'bicarbonato_sodio',nombre:'Bicarbonato de sodio',nombre_en:'sodium bicarbonate',formula:'NaHCO₃',smiles:'OC(=O)[O-].[Na+]',peso:'84.01 g/mol',tipo:'Sal iónica',descripcion:'Base suave. Con un ácido se parte en agua, dióxido de carbono y una sal.',uso:'Es el polvo que hace subir los queques y el que alivia la acidez. Con vinagre suelta burbujas de dióxido de carbono: es el volcán de la feria de ciencias.',color:'#caf0f8',icono:'🌋'},
+  {id:'hipoclorito_sodio',nombre:'Hipoclorito de sodio (lejía)',nombre_en:'sodium hypochlorite',formula:'NaClO',smiles:'[O-]Cl.[Na+]',peso:'74.44 g/mol',tipo:'Sal iónica',descripcion:'Oxidante fuerte: rompe las moléculas que dan color a las manchas y las que forman los microbios.',uso:'Disuelto en agua es la lejía: blanquea la ropa y desinfecta pisos y agua. Nunca se mezcla con ácidos ni con amoniaco, porque suelta gases venenosos.',color:'#ffe066',icono:'🧺'},
+  {id:'carbonato_calcio',nombre:'Carbonato de calcio',nombre_en:'calcium carbonate',formula:'CaCO₃',smiles:'C(=O)([O-])[O-].[Ca+2]',peso:'100.09 g/mol',tipo:'Sal iónica',descripcion:'Casi no se disuelve en agua. Con un ácido suelta dióxido de carbono.',uso:'Es la piedra caliza, el mármol, la cáscara del huevo y las conchas del mar. Con un ácido como el vinagre burbujea y se deshace poco a poco.',color:'#e9ecef',icono:'🐚'},
+  {id:'urea',nombre:'Urea',nombre_en:'urea',formula:'CH₄N₂O',smiles:'NC(=O)N',peso:'60.06 g/mol',tipo:'Amida',descripcion:'La primera sustancia de los seres vivos que se fabricó en un laboratorio a partir de sales: Wöhler, 1828.',uso:'Tu cuerpo la fabrica para botar por la orina el nitrógeno que le sobra. Hecha en fábrica es el fertilizante con nitrógeno más usado del mundo, y también va en cremas para la piel seca.',color:'#99d98c',icono:'🌱'},
+  {id:'sacarosa',nombre:'Azúcar (sacarosa)',nombre_en:'sucrose',formula:'C₁₂H₂₂O₁₁',smiles:'OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O',peso:'342.30 g/mol',tipo:'Carbohidrato',descripcion:'Dos azúcares unidos: glucosa y fructosa. El agua puede separarlos (hidrólisis).',uso:'Es el azúcar de mesa, que se saca de la caña o de la remolacha. Al comerla, tu intestino la separa en glucosa y fructosa.',color:'#f9c74f',icono:'🍬'},
 ];
 
 // El CSV expandido se carga como un catálogo independiente. DB conserva solo las
@@ -3385,11 +3487,24 @@ const CATALOGO_DB=[...ELEMENTOS,...DATASET_250];
   if(btn) btn.title = 'Abrir el catálogo de ' + DATASET_250.length + ' compuestos';
 })();
 const catalogoSmiles=new Set(CATALOGO_DB.map(m=>m.smiles));
-DB.forEach(m=>{if(!catalogoSmiles.has(m.smiles)) CATALOGO_DB.unshift(m);});
-// Plantillas de DB que no estaban ya en el dataset. Se cuentan aparte para que
-// el contador del catálogo cuadre: elementos + dataset por sí solos no suman el
-// total mostrado.
-const N_BASICAS=CATALOGO_DB.length-ELEMENTOS.length-DATASET_250.length;
+// Benceno, aspirina y acetato de etilo salían dos veces: mismo compuesto con el
+// SMILES escrito de otra forma. Por eso se mira también el nombre.
+const catalogoNombres=new Set(DATASET_250.map(m=>m.nombre_es||m.nombre));
+DB.forEach(m=>{if(!catalogoSmiles.has(m.smiles)&&!catalogoNombres.has(m.nombre)) CATALOGO_DB.unshift(m);});
+
+// ── Orden e índice (catalogo_indice.js) ─────────────────────────────
+// Cada ficha está en UNA sección de la lista completa: las cotidianas, las
+// primeras; los elementos, al final. Al elegir una familia en el índice salen
+// todas las suyas, también las que ya estaban entre las cotidianas.
+const CAT=window.PINCHDRAW_CATALOGO;
+const COTIDIANAS=CAT.cotidianas.map(c=>CATALOGO_DB.find(m=>typeof c==='number'?m.numero===c:m.id===c)).filter(Boolean);
+const esCotidiana=new Set(COTIDIANAS);
+const familiaDe=m=>m.es_elemento?'elementos'
+  :(CAT.grupos.find(g=>(g.tipos||[]).includes(m.tipo_es))||{id:'basicas'}).id;
+const GRUPOS_CATALOGO=CAT.grupos.map(g=>{
+  const todas=g.id==='cotidianas'?COTIDIANAS:CATALOGO_DB.filter(m=>familiaDe(m)===g.id&&!(g.id==='basicas'&&esCotidiana.has(m)));
+  return {...g,todas,seccion:g.id==='cotidianas'?todas:todas.filter(m=>!esCotidiana.has(m))};
+});
 
 // ══════════════════════════════════════════════════════
 //  HISTORIAL PERSISTENTE DE MOLÉCULAS DETECTADAS
@@ -3598,21 +3713,45 @@ function detectar(strokes){
 const catalogoModal = document.getElementById('catalogo-modal');
 const catalogoSearch = document.getElementById('catalogo-search');
 const catalogoCount = document.getElementById('catalogo-count');
+const catalogoIndice = document.getElementById('catalogo-indice');
+let catalogoGrupo = 'todo';
+
+[{id:'todo',emoji:'📚',nombre:'Todo',todas:CATALOGO_DB},...GRUPOS_CATALOGO].forEach(g=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='catalogo-chip'; b.dataset.grupo=g.id;
+  b.innerHTML=`${g.emoji} ${g.nombre} <span>${g.todas.length}</span>`;
+  b.addEventListener('click',()=>{
+    catalogoGrupo=g.id; catalogoSearch.value=''; renderCatalogo();
+    document.getElementById('catalogo-card').scrollTop=0;
+  });
+  catalogoIndice.appendChild(b);
+});
 
 function renderCatalogo(){
   const grid = document.getElementById('catalogo-grid');
   const query=(catalogoSearch.value||'').trim().toLocaleLowerCase('es');
-  const visibles=CATALOGO_DB.filter(mol=>{
-    if(!query) return true;
-    // Se busca por nombre en español y por el original, para que ambos sirvan.
-    return [mol.nombre,mol.nombre_es,mol.simbolo,mol.formula,mol.smiles,
-            mol.tipo,mol.tipo_es,mol.forma,mol.trazo,mol.uso]
-      .some(valor=>String(valor||'').toLocaleLowerCase('es').includes(query));
-  });
-  catalogoCount.textContent=`${visibles.length}/${CATALOGO_DB.length} · ${ELEMENTOS.length} elementos · ${DATASET_250.length} dataset · ${N_BASICAS} básicas`;
+  // Al escribir se busca en todo el catálogo, no sólo en la familia elegida.
+  if(query) catalogoGrupo='todo';
+  catalogoIndice.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.grupo===catalogoGrupo)));
+  // Se busca por nombre en español y por el original, para que ambos sirvan.
+  const coincide=mol=>!query||[mol.nombre,mol.nombre_es,mol.simbolo,mol.formula,mol.smiles,
+      mol.tipo,mol.tipo_es,mol.forma,mol.trazo,mol.uso]
+    .some(valor=>String(valor||'').toLocaleLowerCase('es').includes(query));
+  const secciones=GRUPOS_CATALOGO
+    .filter(g=>catalogoGrupo==='todo'||g.id===catalogoGrupo)
+    .map(g=>({...g,fichas:(catalogoGrupo==='todo'?g.seccion:g.todas).filter(coincide)}))
+    .filter(g=>g.fichas.length);
+  const cuantas=secciones.reduce((n,g)=>n+g.fichas.length,0);
+  catalogoCount.textContent=`${cuantas} de ${CATALOGO_DB.length}`;
   grid.innerHTML = '';
+  if(!cuantas) grid.innerHTML='<p class="catalogo-seccion">Nada coincide con esa búsqueda. Prueba con otra palabra o con la fórmula.</p>';
   const fragment=document.createDocumentFragment();
-  visibles.forEach(mol=>{
+  secciones.forEach(g=>{
+  const titulo_seccion=document.createElement('h3');
+  titulo_seccion.className='catalogo-seccion';
+  titulo_seccion.textContent=`${g.emoji} ${g.nombre} · ${g.fichas.length}`;
+  fragment.appendChild(titulo_seccion);
+  g.fichas.forEach(mol=>{
     const card = document.createElement('button');
     card.className = 'catalogo-item'+(mol.es_elemento?' catalogo-elemento':'');
     card.type = 'button';
@@ -3643,12 +3782,15 @@ function renderCatalogo(){
     });
     fragment.appendChild(card);
   });
+  });
   grid.appendChild(fragment);
 }
 
 document.getElementById('btn-catalogo').addEventListener('click',()=>{
   catalogoSearch.value='';
+  catalogoGrupo='todo';
   renderCatalogo();
+  document.getElementById('catalogo-card').scrollTop=0;
   catalogoModal.classList.remove('hidden');
 });
 // Debounce: sin él, cada tecla redibujaba las 276 fichas del catálogo y se
@@ -5140,6 +5282,7 @@ document.addEventListener('keydown',e=>{
 });
 
 async function mostrarMolecula(mol,conf,alts,opciones={}){
+  ofrecerReaccion(mol);
   molActualModal = mol;   // referencia para los botones "Usar como Reactivo"
   pintarFichaTecnica(mol);
   // Historial educativo: cada molécula abierta por detección/catálogo queda disponible tras recargar.
@@ -5316,24 +5459,6 @@ const REACCIONES_VISUALES = [
     tipoBackend:'oxidacion_alcohol',
     descripcion:'Reacción de un solo reactante disponible en el backend. El oxidante se considera implícito.',
     productos:['CC=O']
-  },
-  {
-    nombre:'Neutralización',
-    ecuacion:'HCl + NaOH → NaCl + H₂O',
-    smiles1:'Cl',
-    smiles2:'[Na+].[OH-]',
-    tipoBackend:null,
-    descripcion:'Vista educativa: ácido fuerte + base fuerte producen sal y agua. No se simula con SMARTS en esta versión.',
-    productos:['[Na+].[Cl-]','O']
-  },
-  {
-    nombre:'Combustión',
-    ecuacion:'CH₄ + O₂ → CO₂ + H₂O',
-    smiles1:'C',
-    smiles2:'O=O',
-    tipoBackend:null,
-    descripcion:'Vista educativa: oxidación completa de un alcano. Requiere balance estequiométrico, por eso se muestra visualmente.',
-    productos:['O=C=O','O']
   }
 ];
 
@@ -5363,17 +5488,9 @@ function mostrarReaccionVisual(rx){
   `;
 }
 
-// ── Variable global: reacción visual actualmente seleccionada ──
-let selectedVisualRx = null;
-
-// Limpia la selección visual cuando el usuario cambia el dropdown manualmente
-document.getElementById('reaccion-tipo').addEventListener('change', ()=>{
-  selectedVisualRx = null;
-  actualizarHintGrupos();
-});
+document.getElementById('reaccion-tipo').addEventListener('change', actualizarHintGrupos);
 
 function seleccionarReaccionVisual(rx){
-  selectedVisualRx = rx;                                    // ← guardar referencia
   document.getElementById('input-r1').value = rx.smiles1 || '';
   document.getElementById('input-r2').value = rx.smiles2 || '';
 
@@ -5383,70 +5500,8 @@ function seleccionarReaccionVisual(rx){
       select.value = rx.tipoBackend;
       actualizarHintGrupos();
     }
-  } else {
-    // Para reacciones visuales, actualizar el hint sin cambiar el dropdown
-    const hint = document.getElementById('reaccion-grupos-hint');
-    if(hint) hint.textContent = `Vista educativa — ${rx.descripcion}`;
-    document.getElementById('input-r2').closest('.reaccion-input-row').style.opacity='1';
   }
   mostrarReaccionVisual(rx);
-}
-
-// ── Mapa SMILES → fórmula legible ────────────────────────────
-const SMILES_FORMULA = {
-  'O=C=O':'CO₂','O':'H₂O','N':'NH₃','C':'CH₄','CC':'C₂H₆','CCC':'C₃H₈',
-  'O=O':'O₂','[H][H]':'H₂','N#N':'N₂','[Na+].[Cl-]':'NaCl','[Na+].[OH-]':'NaOH',
-  'CC=O':'CH₃CHO','CCO':'C₂H₅OH','CC(=O)[O-].[Na+]':'CH₃COONa',
-  'CC(=O)O':'CH₃COOH','CC(=O)OCC':'CH₃COOC₂H₅',
-};
-const SMILES_EMOJI = {
-  'O=C=O':'🌬️','O':'💧','N':'🌿','C':'🔥','O=O':'💨',
-  '[H][H]':'⚡','N#N':'🌫️','[Na+].[Cl-]':'🧂','CCO':'🍷',
-};
-function fmtSmiles(s){ return SMILES_FORMULA[s]||s; }
-function emojiSmiles(s){ return SMILES_EMOJI[s]||'⚗️'; }
-
-// ── Mensajes educativos para niños por reacción ──────────────
-const MSG_EDUCATIVOS = {
-  'Combustión':'¡El calor de esta reacción mueve coches, cocina alimentos y genera electricidad! El CO₂ que produce contribuye al calentamiento del planeta. Por eso es importante buscar energías limpias.',
-  'Neutralización':'¡Así funcionan los antiácidos! Cuando te duele el estómago por exceso de ácido, tomas una pastilla alcalina que lo "neutraliza". ¡El pH vuelve a 7!',
-};
-
-// ── Mostrar resultado para reacciones SIN backend ────────────
-function mostrarResultadoVisual(rx){
-  const cont = document.getElementById('reaccion-resultado');
-  cont.classList.add('show');
-
-  const productosHtml = rx.productos.map(s=>`
-    <div class="reaccion-producto-card" style="text-align:center;cursor:pointer;"
-         title="SMILES: ${s}" onclick="navigator.clipboard&&navigator.clipboard.writeText('${s}')">
-      <div style="font-size:26px;margin-bottom:6px;">${emojiSmiles(s)}</div>
-      <div class="reaccion-producto-smiles">${s}</div>
-      <div class="reaccion-producto-formula">${fmtSmiles(s)}</div>
-    </div>`).join('');
-
-  const msgExtra = MSG_EDUCATIVOS[rx.nombre] || rx.descripcion;
-
-  cont.innerHTML = `
-    <div id="reaccion-nombre-tipo">🧪 ${rx.nombre}
-      <span style="font-size:9px;color:#555;margin-left:8px;">VISTA EDUCATIVA</span>
-    </div>
-    <div id="reaccion-descripcion">${rx.ecuacion}</div>
-    <div id="reaccion-explicacion">${rx.descripcion}</div>
-    <div id="reaccion-productos">${productosHtml}</div>
-    <div class="reaccion-msg-info" style="margin-top:8px;">💡 ${msgExtra}</div>
-    <div class="reaccion-msg-info" style="color:#3a5a2a;margin-top:4px;font-size:9px;">
-      ℹ Esta reacción requiere balance estequiométrico — se muestra como vista educativa.
-      Haz clic en un producto para copiar su SMILES.
-    </div>`;
-
-  // ── Cargar estructuras 3D lado a lado ──────────────────
-  const condiciones = {
-    'Combustión':'Calor / O₂','Neutralización':'H₂O',
-  };
-  const cond = condiciones[rx.nombre] || 'condiciones';
-  const reactants = [rx.smiles1, rx.smiles2].filter(Boolean);
-  cargar3DReaccion(reactants, rx.productos, cond);
 }
 
 function actualizarChip(slot){
@@ -5515,7 +5570,6 @@ function actualizarHintGrupos(){
     input2row.style.opacity = '1';
   }
 }
-document.getElementById('reaccion-tipo').addEventListener('change', actualizarHintGrupos);
 renderReaccionesVisuales();
 
 const reaccionModal = document.getElementById('reaccion-modal');
@@ -5528,6 +5582,30 @@ function abrirReaccionModal(){
   reaccionModal.classList.remove('hidden');
 }
 document.getElementById('btn-reaccion').addEventListener('click', abrirReaccionModal);
+
+// ── Lo escolar: la lente con las moléculas ──────────────────────────
+const vistaReacciones = PinchReacciones.montar(document.getElementById('reacciones-escolares'), window.PINCHDRAW_RX_ESCOLARES);
+// La animación sólo corre con la ventana abierta, se cierre por donde se cierre (✕ o Escape).
+new MutationObserver(()=>{
+  if(reaccionModal.classList.contains('hidden')) vistaReacciones.apagar(); else vistaReacciones.encender();
+}).observe(reaccionModal, {attributes:true, attributeFilter:['class']});
+
+function verReaccionEscolar(id){
+  modal.classList.add('hidden');
+  pararGiro3D();
+  document.getElementById('guia-panel').classList.remove('open');
+  vistaReacciones.elegir(id);
+  abrirReaccionModal();
+  document.getElementById('reaccion-card').scrollTop = 0;
+}
+
+/** En la ficha de una molécula: «ver cómo reacciona», si alguna reacción la usa. */
+function ofrecerReaccion(mol){
+  const b = document.getElementById('btn-ver-reaccion');
+  const rx = PinchReacciones.paraSmiles(window.PINCHDRAW_RX_ESCOLARES, mol && mol.smiles);
+  b.hidden = !rx;
+  if(rx){ b.textContent = `${rx.emoji} Mira cómo reacciona: ${rx.titulo.toLowerCase()}`; b.onclick = ()=>verReaccionEscolar(rx.id); }
+}
 document.getElementById('reaccion-close').addEventListener('click', ()=>reaccionModal.classList.add('hidden'));
 
 function tarjetaProducto(p){
@@ -5596,12 +5674,6 @@ async function simularReaccionUI(){
 
   if(!smiles1){
     alert('Escribe al menos el SMILES del Reactante 1 (o usa "⚗ Usar como Reactivo 1" desde una molécula detectada).');
-    return;
-  }
-
-  // ── Reacción visual sin backend: mostrar resultado educativo ──
-  if(selectedVisualRx && !selectedVisualRx.tipoBackend){
-    mostrarResultadoVisual(selectedVisualRx);
     return;
   }
 
@@ -7223,58 +7295,21 @@ function renderListaGuia(filtro = '') {
   if (GUIA_DIBUJABLES.length) mostrarEjemploGuia(GUIA_DIBUJABLES[0]);
 })();
 
-// ── Datos de reacciones (explicación para niños) ────────────────
-const GUIA_RX = [
-  {
-    emoji:'🌸', color:'#ff6b9d', nombre:'Esterificación de Fischer',
-    eq:'Ácido Carboxílico + Alcohol → Éster + Agua',
-    ej:'CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ + H₂O',
-    fact:'💡 ¡Así se hacen los perfumes y los sabores artificiales! El olor a manzana, plátano y fresa son ésteres. ¡La química huele bien!',
-  },
-  {
-    emoji:'💧', color:'#48cae4', nombre:'Hidrólisis de Éster',
-    eq:'Éster + H₂O → Ácido + Alcohol',
-    ej:'CH₃COOC₂H₅ + H₂O → CH₃COOH + C₂H₅OH',
-    fact:'💡 Es la reacción contraria a la esterificación. El agua "rompe" el éster. ¡Así funciona la digestión de las grasas en tu cuerpo!',
-  },
-  {
-    emoji:'✨', color:'#c77dff', nombre:'Oxidación de Alcohol',
-    eq:'Alcohol primario + [Ox] → Aldehído',
-    ej:'C₂H₅OH + [O] → CH₃CHO',
-    fact:'💡 Cuando el vino se pone feo y agrio, ¡es porque el alcohol se oxidó! El oxígeno del aire va transformando el alcohol poco a poco.',
-  },
-  {
-    emoji:'🧂', color:'#90dbf4', nombre:'Neutralización Ácido-Base',
-    eq:'Ácido + Base → Sal + Agua',
-    ej:'HCl + NaOH → NaCl + H₂O',
-    fact:'💡 ¡Así funcionan los antiácidos para el dolor de estómago! Un ácido y una base se juntan y se calman el uno al otro. ¡Y hasta hacen sal de mesa!',
-  },
-  {
-    emoji:'🔥', color:'#ef233c', nombre:'Combustión Completa',
-    eq:'Hidrocarburo + O₂ → CO₂ + H₂O + Energía',
-    ej:'CH₄ + 2O₂ → CO₂ + 2H₂O',
-    fact:'💡 ¡Esta es la reacción de la cocina, el carro y la calefacción! El metano u otros hidrocarburos se queman con oxígeno y liberan calor.',
-  },
-];
-
-// Construir tarjetas de reacciones
+// ── Pestaña de reacciones ───────────────────────────────────────────
+// Sale de reacciones_escolares.js, el mismo archivo que usa la ventana de
+// reacciones: antes había dos listas y una llevaba la combustión sin balancear.
 (function buildRxCards(){
   const body = document.getElementById('guia-tab-rx');
-  body.innerHTML = `<div style="font-family:'Courier New',monospace;font-size:9px;color:#4a6a3a;line-height:1.6;padding:6px 8px;background:#0a120a;border-radius:8px;border:1px solid #1a2a1a;margin-bottom:10px;">
-    ⚗️ Usa el botón <b style="color:#ff9f1c">🧪 REACCIÓN</b> para simular estas reacciones con tus moléculas dibujadas.
-  </div>`;
-
-  GUIA_RX.forEach(r => {
+  body.innerHTML = '';
+  window.PINCHDRAW_RX_ESCOLARES.reacciones.forEach(r => {
     const card = document.createElement('div');
     card.className = 'gr-card';
     card.innerHTML = `
-      <div class="gr-hdr">
-        <span class="gr-emoji">${r.emoji}</span>
-        <span class="gr-name" style="color:${r.color}">${r.nombre}</span>
-      </div>
-      <div class="gr-eq">${r.eq}</div>
-      <div class="gr-ej">${r.ej}</div>
-      <div class="gr-fact">${r.fact}</div>`;
+      <div class="gr-hdr"><span class="gr-emoji">${r.emoji}</span><span class="gr-name">${r.titulo}</span></div>
+      <div class="gr-eq">${PinchReacciones.ecuacion(r)}</div>
+      <div class="gr-fact">${r.que}</div>
+      <button type="button" class="gr-ver">Ver las moléculas</button>`;
+    card.querySelector('button').addEventListener('click', () => verReaccionEscolar(r.id));
     body.appendChild(card);
   });
 })();
